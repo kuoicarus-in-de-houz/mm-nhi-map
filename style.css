@@ -68,3 +68,4 @@ h3{font-size:14px;margin:14px 0 4px;font-weight:600}h3:first-of-type{margin-top:
 .chip.on{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
 .graygrp{margin-top:12px}.graygrp>summary{list-style:none;cursor:pointer;font-size:13px;color:var(--mu);padding:8px 10px;border:1px dashed var(--line);border-radius:10px;margin-bottom:6px;display:flex;justify-content:space-between}
 .graygrp>summary::-webkit-details-marker{display:none}.graygrp[open]>summary .chev{transform:rotate(180deg)}
+.notice{font-size:13px;font-weight:600;margin:0 0 10px;color:var(--y)}
