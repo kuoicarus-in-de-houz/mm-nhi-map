@@ -69,24 +69,20 @@
   const NEXT = { none: "used", used: "refr", refr: "unk", unk: "none" };
   const capText = (d) => d.cap_label ? `／${d.cap_label} ${d.unit}` : d.lifetime ? `／${d.lifetime} ${d.unit}${d.cap_note ? "（" + d.cap_note + "）" : ""}` : "";
   function buildMeds() {
-    $("meds").innerHTML = rules.record_drugs.map((c) => {
-      const d = rules.drugs[c], cap = capText(d);
-      return `<div class="med" data-c="${c}"><span>${esc(d.name)}</span>
-        <button class="st" type="button"></button>
-        <span class="usedcell">${d.unit ? `<input type="number" inputmode="numeric" min="0" aria-label="${esc(d.name)} 已用"><span class="cap">${esc(cap)}</span>` : `<span class="cap">無上限</span>`}</span></div>`;
-    }).join("");
-    $("meds").querySelectorAll(".med").forEach((row) => {
+    $("meds").innerHTML = rules.record_groups.map((g) => `<div class="mblk${g.wide ? " wide" : ""}"><h4>${esc(g.label)}</h4><div class="mrows">` +
+      g.drugs.map((c) => {
+        const d = rules.drugs[c], cap = capText(d);
+        return `<div class="mrow" data-c="${c}">
+          <label class="mname"><input type="checkbox" class="last" aria-label="${esc(d.name)} 最近一線">${esc(d.name)}</label>
+          <div class="mline"><button class="st" type="button"></button>
+          <span class="usedcell">${d.unit ? `<input type="number" inputmode="numeric" min="0" aria-label="${esc(d.name)} 已用"><span class="cap">${esc(cap)}</span>` : `<span class="cap">無上限</span>`}</span></div></div>`;
+      }).join("") + `</div></div>`).join("");
+    $("meds").querySelectorAll(".mrow").forEach((row) => {
       const c = row.dataset.c;
       row.querySelector(".st").addEventListener("click", () => { s.drugs[c].status = NEXT[s.drugs[c].status]; if (s.drugs[c].status === "none") s.drugs[c].last = false; render(); });
+      row.querySelector(".last").addEventListener("change", (e) => { const d = s.drugs[c]; d.last = e.target.checked; if (d.last && (d.status === "none" || d.status === "unk")) d.status = "used"; render(); });
       const n = row.querySelector("input[type=number]");
       if (n) n.addEventListener("input", (e) => { s.drugs[c].cycles = e.target.value; render(); });
-    });
-    $("lastChips").innerHTML = rules.record_drugs.map((c) => `<button type="button" class="chip" data-c="${c}">${esc(rules.drugs[c].name)}</button>`).join("");
-    $("lastChips").addEventListener("click", (e) => {
-      const c = e.target.dataset.c; if (!c) return;
-      const d = s.drugs[c]; d.last = !d.last;
-      if (d.last && (d.status === "none" || d.status === "unk")) d.status = "used";
-      render();
     });
   }
   $("reset").addEventListener("click", () => { s = blank(); ensureDrugs(); sync(); });
@@ -132,15 +128,14 @@
     $("relapseLbl").hidden = s.stage !== "RR";
     const t = rules.rr_types.find((x) => x.id === s.rrType); $("rrDef").textContent = t ? t.def : "";
     const ind = s.stage.startsWith("IND") || s.stage.startsWith("ND");
-    $("lastTitle").textContent = ind ? "目前正在用的方案" : "這次復發前正在用的方案";
-    $("lastHint").textContent = ind ? "勾選目前誘導方案的藥（新診斷尚未治療可不勾）。" : "只勾最近一線的藥，用來判斷是否在該方案上惡化。";
+    $("lastHint").textContent = ind ? "目前誘導方案使用的藥，請在藥名前打勾" : "最近一線使用的藥，請在藥名前打勾";
 
-    $("meds").querySelectorAll(".med").forEach((row) => {
+    $("meds").querySelectorAll(".mrow").forEach((row) => {
       const d = s.drugs[row.dataset.c], bt = row.querySelector(".st");
       bt.textContent = LABEL[d.status]; bt.className = "st " + d.status;
       const n = row.querySelector("input[type=number]"); if (n && n.value !== String(d.cycles ?? "")) n.value = d.cycles ?? "";
+      row.querySelector(".last").checked = !!d.last;
     });
-    $("lastChips").querySelectorAll(".chip").forEach((ch) => ch.classList.toggle("on", !!s.drugs[ch.dataset.c].last));
 
     const out = MMEngine.evaluate(rules, s).filter((x) => x.color !== "hide").sort((a, b) => ORDER[a.color] - ORDER[b.color]);
     let html = "";

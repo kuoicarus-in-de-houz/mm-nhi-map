@@ -77,3 +77,13 @@ h3{font-size:14px;margin:14px 0 4px;font-weight:600}h3:first-of-type{margin-top:
 #supDetails[open] .suphead{margin-bottom:8px}
 #supportive{margin-top:10px}
 a.art{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.medgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.mblk{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.mblk.wide{grid-column:1/-1}.mblk.wide .mrows{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:16px}
+.mblk h4{font-size:12.5px;color:var(--mu);margin:0 0 4px;font-weight:600}
+.mrow{padding:6px 0;border-top:1px solid var(--line)}.mrows>.mrow:first-child{border-top:none}.mblk.wide .mrow{border-top:none}
+.mname{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:4px}
+.mname input{width:16px;height:16px;margin:0;flex:none}
+.mline{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-left:22px}
+.mline .st{width:64px}
+.mline input[type=number]{width:52px;margin:0;text-align:right;padding:4px 6px}.mline .usedcell{margin-left:auto}

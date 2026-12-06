@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MM 健保給付地圖</title>
-<link rel="stylesheet" href="style.css?v=v1.2">
+<link rel="stylesheet" href="style.css?v=v1.3">
 </head>
 <body>
 <main>
@@ -48,13 +48,8 @@
 
   <section class="card">
     <h2><span class="num">2</span>用藥紀錄</h2>
-    <h3>過去用過的藥</h3>
-    <p class="hint">填整個病史，用來判斷條文的前線條件與計算健保剩餘療程。點狀態切換：沒用過 → 用過 → 抗藥 → 不確定；已用數量選填。Daratumumab 上限第一線 16 次、復發 22 次；teclistamab 與 elranatamab 合計 39 次。</p>
-    <div class="medhead"><span>藥物</span><span>狀態</span><span>已用</span></div>
-    <div id="meds"></div>
-    <h3 id="lastTitle">這次復發前正在用的方案</h3>
-    <p class="hint" id="lastHint">只勾最近一線的藥，用來判斷是否在該方案上惡化。</p>
-    <div id="lastChips" class="chips"></div>
+    <p class="hint">填整個病史，狀態點一下切換：沒用過 → 用過 → 抗藥 → 不確定；已用數量選填。<br><b id="lastHint">最近一線使用的藥，請在藥名前打勾</b>（打勾後狀態會自動改成「用過」）。Daratumumab 上限第一線 16 次、復發 22 次；teclistamab 與 elranatamab 合計 39 次。</p>
+    <div id="meds" class="medgrid"></div>
     <button id="reset" class="ghost" type="button">全部清除</button>
   </section>
 
@@ -85,7 +80,7 @@
   </footer>
 </main>
 <script>window.addEventListener("error",function(e){var b=document.getElementById("banner");if(b){b.className="banner warn";b.textContent="網頁載入發生錯誤，請強制重新整理（電腦 Ctrl＋Shift＋R、Mac Cmd＋Shift＋R；手機關掉分頁重開）";}});</script>
-<script src="engine.js?v=v1.2"></script>
-<script src="app.js?v=v1.2"></script>
+<script src="engine.js?v=v1.3"></script>
+<script src="app.js?v=v1.3"></script>
 </body>
 </html>

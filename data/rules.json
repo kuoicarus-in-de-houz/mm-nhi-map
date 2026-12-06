@@ -1342,5 +1342,45 @@
    "id": "hcm",
    "label": "高血鈣：血清鈣 > 11.0 mg/dL 或游離鈣 > 5.6 mg/dL"
   }
+ ],
+ "record_groups": [
+  {
+   "label": "蛋白酶體抑制劑（PI）",
+   "drugs": [
+    "V",
+    "K",
+    "I"
+   ]
+  },
+  {
+   "label": "免疫調節劑（IMiD）",
+   "drugs": [
+    "T",
+    "R",
+    "P"
+   ]
+  },
+  {
+   "label": "抗 CD38 單株抗體（anti-CD38）",
+   "drugs": [
+    "D",
+    "Isa"
+   ]
+  },
+  {
+   "label": "雙特異性抗體（BsAb）",
+   "drugs": [
+    "Tec",
+    "Elra"
+   ]
+  },
+  {
+   "label": "其他",
+   "drugs": [
+    "E",
+    "S"
+   ],
+   "wide": true
+  }
  ]
 }
