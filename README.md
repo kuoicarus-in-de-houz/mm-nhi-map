@@ -12,7 +12,7 @@
 - `index.html`、`app.js`、`style.css`：網站（GitHub Pages 直接開 main 分支根目錄）
 - `engine.js`：規則引擎（瀏覽器與 `tests/cases.js` 共用）
 - `data/watch.json`：每日自動檢查健保第 9 節全文 PDF 是否更新（`.github/workflows/watch.yml`）。偵測到變動時 `changed_since_review` 會變成 true，網站頁首亮警示；核對完規則後改回 false。
-- 測試：`node tests/cases.js`（10 個情境：新診斷、誘導反應不佳／原發抗藥、延後移植、不可移植持續、復發含生化復發與用藥不確定）
+- 測試：`node tests/scenarios.js`（23 個臨床情境自動比對預期結果）、`node tests/cases.js`（10 個情境：新診斷、誘導反應不佳／原發抗藥、延後移植、不可移植持續、復發含生化復發與用藥不確定）
 - 時間一律為台灣時間，精確到分。
 
 ## 版本

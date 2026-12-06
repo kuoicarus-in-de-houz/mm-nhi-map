@@ -348,7 +348,8 @@
    "rec": "cond",
    "imwg": "不可移植的骨幹，現多加 dara 或 bortezomib",
    "nccn": "Useful（cat 1）",
-   "tips": "len 依 CrCl 減量；需血栓預防。"
+   "tips": "len 依 CrCl 減量；需血栓預防。",
+   "doublet": true
   },
   {
    "id": "Tmaint",
@@ -396,7 +397,8 @@
    "rec": "cond",
    "imwg": "FIRST、MAIA 對照組；現多以 DRd 持續",
    "nccn": "Useful（cat 1）",
-   "tips": "受終生療程上限限制，實際約 2–3 年；len 依 CrCl 減量。"
+   "tips": "受終生療程上限限制，實際約 2–3 年；len 依 CrCl 減量。",
+   "doublet": true
   },
   {
    "id": "Rd",
