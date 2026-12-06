@@ -387,7 +387,8 @@
    "rec": "cond",
    "imwg": "len 未抗藥時可用；指引偏好三藥",
    "nccn": "Useful（cat 1）",
-   "tips": "條文沒有排除 len 抗藥者，但抗藥時臨床不合理。"
+   "tips": "條文沒有排除 len 抗藥者，但抗藥時臨床不合理。",
+   "doublet": true
   },
   {
    "id": "Vd",
@@ -412,7 +413,8 @@
    "rec": "cond",
    "imwg": "V 未抗藥時；指引偏好三藥",
    "nccn": "Vd：Useful（cat 1）",
-   "tips": "未用過 bortezomib 者也可申請；用過者用剩餘療程（終生 16 療程跨線累計）。"
+   "tips": "未用過 bortezomib 者也可申請；用過者用剩餘療程（終生 16 療程跨線累計）。",
+   "doublet": true
   },
   {
    "id": "IRd",
@@ -601,7 +603,8 @@
    "rec": "cond",
    "imwg": "可用；指引偏好三藥",
    "nccn": "Useful（cat 1）",
-   "tips": "CrCl ≥ 50；監測血壓、心臟功能。"
+   "tips": "CrCl ≥ 50；監測血壓、心臟功能。",
+   "doublet": true
   },
   {
    "id": "Pd",
@@ -634,7 +637,8 @@
    "rec": "cond",
    "imwg": "len 抗藥後的骨幹；指引偏好再加一藥",
    "nccn": "Useful（cat 1）",
-   "tips": "需最後一線治療中或停藥 60 天內惡化。"
+   "tips": "需最後一線治療中或停藥 60 天內惡化。",
+   "doublet": true
   },
   {
    "id": "EPd",

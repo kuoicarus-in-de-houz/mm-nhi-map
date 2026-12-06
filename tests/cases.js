@@ -11,3 +11,7 @@ const cases={
 for(const [k,s] of Object.entries(cases)){console.log("\n## "+k);
  for(const x of evaluate(rules,s)){ if(x.color==="hide")continue;
   console.log(`[${x.color}] ${x.r.name} | ${x.fails.join("；")||"-"} | 指引:${x.guideWhy.join("；")||x.guide} ${x.rem.join(",")}`);}}
+console.log("\n## F 同 B 但體弱");
+for(const x of evaluate(rules,mk({stage:"RR",relapse:1,frail:true},{V:{status:"used",cycles:8,last:true},T:{status:"used",last:true},D:{status:"used",cycles:16,last:true}}))) if(["green","yellow"].includes(x.color)) console.log(`[${x.color}] ${x.r.name} ${x.guideWhy.join("")}`);
+console.log("\n## G 體弱但對 len 抗藥");
+for(const x of evaluate(rules,mk({stage:"RR",relapse:1,frail:true},{R:{status:"refr",cycles:18,last:true}}))) if(x.r.id==="Rd") console.log(`[${x.color}] ${x.r.name} ${x.guideWhy.join("")}`);

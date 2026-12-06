@@ -12,6 +12,7 @@
     const nm = (c) => (D[c] ? D[c].name : c);
     const priorLines = s.stage === "RR" ? Number(s.relapse || 1) : 0;
     const lastRefr = Object.keys(s.drugs).some((c) => s.drugs[c].last && refr(c));
+    const frail = !!s.frail || Number(s.ecog) >= 3;
     const bispecUsed = (cyc("Tec") || 0) + (cyc("Elra") || 0);
 
     function remainingInfo(c) {
@@ -72,7 +73,8 @@
       let guide = r.rec; // yes | cond | no
       const guideWhy = [];
       if (conflict.length) { guide = "no"; guideWhy.push(`對 ${conflict.map(nm).join("、")} 已抗藥`); }
-      else if (r.rec === "cond") guideWhy.push(r.stage.includes("RR") ? "指引偏好三藥，二藥用於體弱或無法用三藥時" : "非指引首選");
+      else if (r.rec === "cond" && r.doublet && frail) { guide = "yes"; guideWhy.push("體弱或不適合三藥時，二藥為合理選擇"); }
+      else if (r.rec === "cond") guideWhy.push(r.doublet ? "指引偏好三藥，二藥用於體弱或無法用三藥時" : "非指引首選");
       else if (r.rec === "no") guideWhy.push("指引不建議或已少用");
 
       const nhiPass = r.nhi && fails.length === 0;

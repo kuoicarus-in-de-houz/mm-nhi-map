@@ -19,7 +19,7 @@
 
   // 狀態
   const KEY = "mmNhiMap.v1";
-  const blank = () => ({ stage: "RR", relapse: 1, ecog: 1, crcl: "", startCriteria: true, pd1: true, pd2: true, highRisk: false, t1114: false, ixaCond: false, drugs: {} });
+  const blank = () => ({ stage: "RR", relapse: 1, ecog: 1, crcl: "", startCriteria: true, pd1: true, pd2: true, frail: false, highRisk: false, t1114: false, ixaCond: false, drugs: {} });
   let s = blank();
   try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved) s = Object.assign(blank(), saved); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
@@ -29,7 +29,7 @@
   const seg = $("stage");
   seg.addEventListener("click", (e) => { const v = e.target.dataset.v; if (v) { s.stage = v; sync(); } });
   ["relapse", "ecog", "crcl"].forEach((id) => $(id).addEventListener("input", () => { s[id] = $(id).value; render(); }));
-  ["startCriteria", "pd1", "pd2", "highRisk", "t1114", "ixaCond"].forEach((id) => $(id).addEventListener("change", () => { s[id] = $(id).checked; render(); }));
+  ["startCriteria", "pd1", "pd2", "frail", "highRisk", "t1114", "ixaCond"].forEach((id) => $(id).addEventListener("change", () => { s[id] = $(id).checked; render(); }));
   document.querySelectorAll(".info").forEach((btn) => btn.addEventListener("click", (e) => {
     e.preventDefault();
     const d = rules.definitions[btn.dataset.def], box = $("defBox");
@@ -64,7 +64,7 @@
     seg.querySelectorAll("button").forEach((bt) => bt.classList.toggle("on", bt.dataset.v === s.stage));
     $("relapse").value = String(Math.min(Number(s.relapse) || 1, 6));
     $("ecog").value = String(s.ecog); $("crcl").value = s.crcl;
-    ["startCriteria", "pd1", "pd2", "highRisk", "t1114", "ixaCond"].forEach((id) => { $(id).checked = !!s[id]; });
+    ["startCriteria", "pd1", "pd2", "frail", "highRisk", "t1114", "ixaCond"].forEach((id) => { $(id).checked = !!s[id]; });
     render();
   }
 
