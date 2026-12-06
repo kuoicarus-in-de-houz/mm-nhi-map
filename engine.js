@@ -72,6 +72,7 @@
           if (q.pd.includes("I") && !pd1) fails.push("需符合疾病惡化指標 I（連續 2 次）");
           if (q.pd.includes("II") && !pd2) fails.push("需符合臨床症狀指標 II（生化復發不符）");
         }
+        if (q.bcma_check && ["Bela", "CART"].some(used)) checks.push("需確認：曾用 BCMA 標靶（belantamab 或 CAR-T）後申請，健保認定待核");
         if (q.choose_one && used(q.choose_one)) {
           notes.push(`已用過 ${nm(q.choose_one)}：兩者擇一，只有不耐受才能換`);
           if (!s.drugs[q.choose_one].intolerant) fails.push(`已用過 ${nm(q.choose_one)}（擇一，不耐受才可換）`);
@@ -101,7 +102,7 @@
       let color;
       if (!stageOK) color = "hide";
       else if (nhiPass) color = guide === "yes" ? "green" : "yellow";
-      else if (!r.nhi) color = guide === "yes" && fails.length === 0 ? "blue" : "gray";
+      else if (!r.nhi) color = guide === "yes" && fails.length === 0 ? (r.avail === "unavailable" ? "ref" : "blue") : "gray";
       else color = "gray";
 
       const rem = r.drugs.map((c) => { const ri = remainingInfo(c); return ri ? `${nm(c)} 剩 ${Math.max(ri.left, 0)} ${ri.unit}` : null; }).filter(Boolean);

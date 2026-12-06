@@ -3,7 +3,7 @@
   "title": "MM 台灣健保給付規則表",
   "nhi_version": "健保署藥品給付規定第 9 節全文（含 115/12/1 修訂標記）",
   "nhi_source": "https://www.nhi.gov.tw/ch/dl-55685-99c675b771ab4b2789c891bc8db447ce-1.pdf",
-  "checked": "2026-12-06 21:57",
+  "checked": "2026-12-06 23:55",
   "guideline_sources": {
    "IMWG": "Moreau P, et al. Lancet Oncol 2021 RRMM 建議（初稿對照，待核）",
    "NCCN": "NCCN Multiple Myeloma v2.2027（2026/9/24）；依廠商整理版面解析，部分分類待核"
@@ -57,6 +57,12 @@
   "CD38": [
    "D",
    "Isa"
+  ],
+  "BCMA": [
+   "Tec",
+   "Elra",
+   "Bela",
+   "CART"
   ]
  },
  "drugs": {
@@ -166,7 +172,9 @@
    "lifetime": null,
    "unit": "",
    "per_app": "",
-   "note": "無給付"
+   "note": "BCMA 抗體藥物複合體；TFDA 已核准（適應症以仿單為準），健保無給付",
+   "tfda": "approved",
+   "selfpay": true
   },
   "CART": {
    "name": "BCMA CAR-T",
@@ -174,7 +182,9 @@
    "lifetime": null,
    "unit": "",
    "per_app": "",
-   "note": "無給付"
+   "note": "cilta-cel、ide-cel；台灣未上市，可能於國外或臨床試驗使用",
+   "tfda": "unavailable",
+   "selfpay": true
   },
   "Tal": {
    "name": "Talquetamab",
@@ -182,7 +192,9 @@
    "lifetime": null,
    "unit": "",
    "per_app": "",
-   "note": "無給付"
+   "note": "GPRC5D×CD3 雙特異性抗體；TFDA 已核准（有風險管理計畫），健保無給付",
+   "tfda": "approved",
+   "selfpay": true
   },
   "Ven": {
    "name": "Venetoclax",
@@ -190,7 +202,19 @@
    "lifetime": null,
    "unit": "",
    "per_app": "",
-   "note": "MM 無給付"
+   "note": "TFDA 核准 CLL、AML；MM 屬仿單外",
+   "tfda": "offlabel",
+   "selfpay": true
+  },
+  "Benda": {
+   "name": "Bendamustine",
+   "article": "9.42",
+   "lifetime": null,
+   "unit": "",
+   "per_app": "",
+   "tfda": "offlabel",
+   "note": "TFDA 核准 CLL、和緩性 NHL；MM 屬仿單外；9.42 只給付 CLL、NHL",
+   "selfpay": true
   }
  },
  "record_drugs": [
@@ -202,10 +226,15 @@
   "P",
   "D",
   "Isa",
+  "Tec",
+  "Elra",
   "E",
   "S",
-  "Tec",
-  "Elra"
+  "Bela",
+  "Tal",
+  "Ven",
+  "Benda",
+  "CART"
  ],
  "regimens": [
   {
@@ -779,7 +808,8 @@
     "choose_one": "Elra",
     "remaining": [
      "Tec"
-    ]
+    ],
+    "bcma_check": true
    },
    "caps": "與 elranatamab 合計 39 次",
    "rec": "yes",
@@ -813,7 +843,8 @@
     "choose_one": "Tec",
     "remaining": [
      "Elra"
-    ]
+    ],
+    "bcma_check": true
    },
    "caps": "與 teclistamab 合計 39 次",
    "rec": "yes",
@@ -842,7 +873,8 @@
    "imwg": "",
    "nccn": "可移植首選（cat 1）；不可移植 < 80 歲非衰弱首選",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "tfda"
   },
   {
    "id": "IsaVRd",
@@ -865,7 +897,8 @@
    "imwg": "",
    "nccn": "可移植首選（cat 1）",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "tfda"
   },
   {
    "id": "VRd1L",
@@ -887,7 +920,8 @@
    "imwg": "",
    "nccn": "cat 1",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "tfda"
   },
   {
    "id": "DRd1L",
@@ -909,7 +943,8 @@
    "imwg": "",
    "nccn": "不可移植首選（cat 1）",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "tfda"
   },
   {
    "id": "Rmaint",
@@ -930,7 +965,8 @@
    "imwg": "",
    "nccn": "維持首選（cat 1）",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "tfda"
   },
   {
    "id": "KRd",
@@ -953,7 +989,8 @@
    "imwg": "",
    "nccn": "V-refractory 欄（cat 1）",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "tfda"
   },
   {
    "id": "DKd",
@@ -976,7 +1013,8 @@
    "imwg": "",
    "nccn": "len-／V-refractory 欄（cat 1）",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "tfda"
   },
   {
    "id": "DPd",
@@ -999,7 +1037,8 @@
    "imwg": "",
    "nccn": "len-refractory 欄（cat 1）",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "tfda"
   },
   {
    "id": "IsaPd",
@@ -1022,7 +1061,8 @@
    "imwg": "",
    "nccn": "len-refractory 欄（cat 1）",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "tfda"
   },
   {
    "id": "PVd",
@@ -1045,7 +1085,8 @@
    "imwg": "",
    "nccn": "cat 1（分類待核）",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "tfda"
   },
   {
    "id": "KPd",
@@ -1068,7 +1109,8 @@
    "imwg": "",
    "nccn": "len-／V-／CD38-refractory 欄",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "tfda"
   },
   {
    "id": "BVd",
@@ -1095,7 +1137,8 @@
    "imwg": "",
    "nccn": "len-refractory 欄（cat 1）；FDA 限 ≥ 2 線",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "tfda"
   },
   {
    "id": "TecD",
@@ -1124,7 +1167,8 @@
    "imwg": "",
    "nccn": "cat 1（MajesTEC-3）",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "offlabel"
   },
   {
    "id": "Cilta",
@@ -1155,7 +1199,8 @@
    "imwg": "",
    "nccn": "cat 1（CARTITUDE-4，len 抗藥）",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "unavailable"
   },
   {
    "id": "Tal",
@@ -1177,7 +1222,8 @@
    "imwg": "",
    "nccn": "≥ 4 線雙特異性抗體",
    "tips": "",
-   "t1114": false
+   "t1114": false,
+   "avail": "tfda"
   },
   {
    "id": "Ven",
@@ -1199,7 +1245,31 @@
    "imwg": "",
    "nccn": "限 t(11;14)：Useful",
    "tips": "",
-   "t1114": true
+   "t1114": true,
+   "avail": "offlabel"
+  },
+  {
+   "id": "Benda",
+   "name": "Bendamustine 組合",
+   "full": "Bendamustine＋bortezomib 或 IMiD＋dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "Benda"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {
+    "min_prior": 4
+   },
+   "why_not": "9.42 只給付 CLL、和緩性 NHL",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "≥ 4 線 Useful in certain circumstances",
+   "tips": "CrCl < 30 不可用（仿單）；骨髓抑制、感染。",
+   "avail": "offlabel",
+   "t1114": false
   }
  ],
  "supportive": [
@@ -1381,6 +1451,22 @@
     "S"
    ],
    "wide": true
+  },
+  {
+   "label": "自費藥（健保未給付）",
+   "drugs": [
+    "Bela",
+    "Tal",
+    "Ven",
+    "Benda",
+    "CART"
+   ],
+   "wide": true
   }
- ]
+ ],
+ "avail_labels": {
+  "tfda": "TFDA 核准・健保未給付",
+  "offlabel": "台灣有藥・MM 仿單外",
+  "unavailable": "台灣未上市"
+ }
 }

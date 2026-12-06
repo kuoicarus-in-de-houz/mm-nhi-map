@@ -75,7 +75,7 @@
         return `<div class="mrow" data-c="${c}">
           <label class="mname"><input type="checkbox" class="last" aria-label="${esc(d.name)} 最近一線">${esc(d.name)}</label>
           <div class="mline"><button class="st" type="button"></button>
-          <span class="usedcell">${d.unit ? `<input type="number" inputmode="numeric" min="0" aria-label="${esc(d.name)} 已用"><span class="cap">${esc(cap)}</span>` : `<span class="cap">無上限</span>`}</span></div></div>`;
+          <span class="usedcell">${d.unit ? `<input type="number" inputmode="numeric" min="0" aria-label="${esc(d.name)} 已用"><span class="cap">${esc(cap)}</span>` : `<span class="cap">${d.selfpay ? "自費（不計健保額度）" : "無上限"}</span>`}</span></div></div>`;
       }).join("") + `</div></div>`).join("");
     $("meds").querySelectorAll(".mrow").forEach((row) => {
       const c = row.dataset.c;
@@ -116,7 +116,7 @@
     render();
   }
 
-  const ORDER = { green: 0, yellow: 1, blue: 2, gray: 3 };
+  const ORDER = { green: 0, yellow: 1, blue: 2, ref: 3, gray: 4 };
   const GROUP = { green: "符合給付條文・指引建議", yellow: "符合給付條文・指引不建議（醫師可依個案臨床考量使用）", blue: "指引建議・健保不給付（自費或無法取得）" };
 
   function render() {
@@ -144,6 +144,8 @@
       if (xs.length) html += `<div class="grp">${GROUP[c]}（${xs.length}）</div>` + xs.map(card).join("");
     });
     const grays = out.filter((x) => x.color === "gray");
+    const refs = out.filter((x) => x.color === "ref");
+    if (refs.length) html += `<details class="graygrp"><summary>參考：指引建議但台灣未上市（${refs.length}）<span class="chev">▾</span></summary>${refs.map(card).join("")}</details>`;
     if (grays.length) html += `<details class="graygrp"><summary>目前不符條件（${grays.length}）<span class="chev">▾</span></summary>${grays.map(card).join("")}</details>`;
     $("results").innerHTML = html || `<p class="k">此階段沒有對應方案</p>`;
     $("results").querySelectorAll(".tabs").forEach((tb) => tb.addEventListener("click", (e) => {
@@ -159,7 +161,7 @@
     const r = x.r, art = r.articles.length ? r.articles.join("、") : "";
     let line;
     if (x.color === "green" || x.color === "yellow") line = `符合 ${artLinks(r.articles)}` + esc((x.needConfirm ? "｜需確認" : "") + (x.rem.length ? `｜${x.rem.join("、")}` : "") + (x.color === "yellow" ? `｜${x.guideWhy[0]}` : ""));
-    else if (x.color === "blue") line = esc(`自費｜${r.why_not}` + (x.needConfirm ? "｜需確認" : ""));
+    else if (x.color === "blue" || x.color === "ref") line = esc(`${rules.avail_labels[r.avail] || "自費"}｜${r.why_not}` + (x.needConfirm ? "｜需確認" : ""));
     else line = esc(`不符：${(x.fails[0] || x.guideWhy[0] || "")}` + (x.fails.length > 1 ? ` 等 ${x.fails.length} 項` : ""));
     const capList = r.drugs.filter((c) => rules.drugs[c] && (rules.drugs[c].lifetime || rules.drugs[c].cap_label)).map((c) => `${esc(rules.drugs[c].name)} ${esc(capText(rules.drugs[c]).slice(1))}`).join("、");
     const nhiPane = r.nhi
@@ -169,8 +171,9 @@
          ${x.notes.length ? `<p class="k">${esc(x.notes.join("；"))}</p>` : ""}
          ${r.caps ? `<p><span class="k">額度</span> ${esc(r.caps)}</p>` : ""}
          ${x.rem.length ? `<p><span class="k">剩餘</span> ${esc(x.rem.join("、"))}</p>` : ""}
-         ${capList ? `<p><span class="k">終生上限</span> ${capList}</p>` : ""}`
-      : `<p><b>健保不給付</b>：${esc(r.why_not)}</p>${x.fails.length ? `<p class="k">指引適用條件不符：${esc(x.fails.join("；"))}</p>` : ""}${x.checks.length ? `<p class="k">${esc(x.checks.join("；"))}</p>` : ""}`;
+         ${capList ? `<p><span class="k">終生上限</span> ${capList}</p>` : ""}
+         <p class="k">前線用藥若是自費使用，申請時需附病歷佐證（健保認定待核）。</p>`
+      : `<p><b>${esc(rules.avail_labels[r.avail] || "健保不給付")}</b>：${esc(r.why_not)}</p>${x.fails.length ? `<p class="k">指引適用條件不符：${esc(x.fails.join("；"))}</p>` : ""}${x.checks.length ? `<p class="k">${esc(x.checks.join("；"))}</p>` : ""}`;
     const guidePane = `<p><span class="k">判斷</span> ${x.guide === "yes" ? "建議" : x.guide === "cond" ? "可考慮" : "不建議"}${x.guideWhy.length ? "：" + esc(x.guideWhy.join("；")) : ""}</p>
       ${r.imwg ? `<p><span class="k">IMWG</span> ${esc(r.imwg)}</p>` : ""}${r.nccn ? `<p><span class="k">NCCN</span> ${esc(r.nccn)}</p>` : ""}`;
     const tipPane = r.tips ? `<p>${esc(r.tips)}</p>` : `<p class="k">—</p>`;
