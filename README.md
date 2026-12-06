@@ -16,5 +16,5 @@
 - 時間一律為台灣時間，精確到分。
 
 ## 版本
-- 目前版本見 `data/version.json` 與 `CHANGELOG.md`；每版有同名 Git 標籤，可隨時退回。
-- 修改時：更新 `data/version.json`、在 `CHANGELOG.md` 新增一段、把 `index.html` 裡的 `?v=` 改成新版號，合併後打標籤。
+- 目前版本見 `data/version.json` 與 `CHANGELOG.md`；每版在 CHANGELOG 記下 commit 編號，可隨時退回。
+- 修改時：更新 `data/version.json`、在 `CHANGELOG.md` 新增一段、把 `index.html` 裡的 `?v=` 改成新版號，合併後把 commit 編號補進 CHANGELOG。
