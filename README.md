@@ -7,3 +7,9 @@
 - 指引欄（IMWG、NCCN）為初稿，標「待核」者尚未對照原文。
 
 本工具僅供學習與臨床討論參考，實際申請以健保署公告原文與事前審查結果為準。
+
+## 結構
+- `index.html`、`app.js`、`style.css`：網站（GitHub Pages 直接開 main 分支根目錄）
+- `engine.js`：規則引擎（瀏覽器與 `tests/cases.js` 共用）
+- `data/watch.json`：每日自動檢查健保第 9 節全文 PDF 是否更新（`.github/workflows/watch.yml`）。偵測到變動時 `changed_since_review` 會變成 true，網站頁首亮警示；核對完規則後改回 false。
+- 測試：`node tests/cases.js`

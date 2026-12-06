@@ -1,133 +1,1181 @@
 {
-  "meta": {
-    "title": "MM 台灣健保給付規則表",
-    "nhi_version": "健保署藥品給付規定第 9 節全文（含 115/12/1 修訂標記）",
-    "nhi_source": "https://www.nhi.gov.tw/ch/dl-55685-99c675b771ab4b2789c891bc8db447ce-1.pdf",
-    "checked": "2026-12-06",
-    "guideline_sources": {
-      "IMWG": "Moreau P, et al. Lancet Oncol 2021 RRMM 建議（初稿對照，待核）",
-      "NCCN": "NCCN Multiple Myeloma v2.2027（2026/9/24）；依廠商整理版面解析，部分分類待核"
-    }
+ "meta": {
+  "title": "MM 台灣健保給付規則表",
+  "nhi_version": "健保署藥品給付規定第 9 節全文（含 115/12/1 修訂標記）",
+  "nhi_source": "https://www.nhi.gov.tw/ch/dl-55685-99c675b771ab4b2789c891bc8db447ce-1.pdf",
+  "checked": "2026-12-06",
+  "guideline_sources": {
+   "IMWG": "Moreau P, et al. Lancet Oncol 2021 RRMM 建議（初稿對照，待核）",
+   "NCCN": "NCCN Multiple Myeloma v2.2027（2026/9/24）；依廠商整理版面解析，部分分類待核"
   },
-  "definitions": {
-    "PD_I": {
-      "name": "疾病惡化指標 I（須連續 2 次評估符合同一指標；漿細胞瘤變大或新骨病灶 1 次即可）",
-      "items": [
-        "血清 M 蛋白上升：前次最低值 ≥ 5 g/dL 時上升 ≥ 1 g/dL；< 5 g/dL 時上升 ≥ 0.5 g/dL",
-        "尿 M 蛋白上升 ≥ 0.2 g/24h 且較最低值 ≥ 25%",
-        "（115/12/1 新增）無可測 M 蛋白者：dFLC 上升 > 10 mg/dL 且較最低 dFLC ≥ 25%；有可測 M 蛋白時以 M 蛋白為準",
-        "非分泌型：骨髓漿細胞絕對比例上升 ≥ 10% 且較最低值 ≥ 25%",
-        "新骨病灶或漿細胞瘤（切片證實）",
-        "漿細胞瘤體積增加 ≥ 50%",
-        "周邊血漿細胞 ≥ 20% 或 ≥ 2000/µL"
-      ],
-      "note": "9.78 daratumumab 條文未見 dFLC 項目，與其他條文不同 → 待核"
-    },
-    "PD_II": {
-      "name": "臨床症狀指標 II（至少一項）",
-      "items": ["新骨病灶或漿細胞瘤", "漿細胞瘤增大 ≥ 50%", "校正鈣 > 11 mg/dL", "Hb 無其他原因下降 ≥ 2 g/dL", "eGFR 無其他原因下降 ≥ 25%", "其他終端器官功能障礙"]
-    },
-    "START": "新診斷開始條件：骨髓漿細胞 ≥ 10% 或切片證實漿細胞瘤，加上至少一項：Cr > 2.0 或 eGFR < 40、Ca > 11.0、Hb < 10、影像溶骨病灶、骨髓漿細胞 ≥ 60%、FLC 比值 ≥ 100"
+  "schema": 2
+ },
+ "definitions": {
+  "PD_I": {
+   "name": "疾病惡化指標 I（須連續 2 次評估符合同一指標；漿細胞瘤變大或新骨病灶 1 次即可）",
+   "items": [
+    "血清 M 蛋白上升：前次最低值 ≥ 5 g/dL 時上升 ≥ 1 g/dL；< 5 g/dL 時上升 ≥ 0.5 g/dL",
+    "尿 M 蛋白上升 ≥ 0.2 g/24h 且較最低值 ≥ 25%",
+    "（115/12/1 新增）無可測 M 蛋白者：dFLC 上升 > 10 mg/dL 且較最低 dFLC ≥ 25%；有可測 M 蛋白時以 M 蛋白為準",
+    "非分泌型：骨髓漿細胞絕對比例上升 ≥ 10% 且較最低值 ≥ 25%",
+    "新骨病灶或漿細胞瘤（切片證實）",
+    "漿細胞瘤體積增加 ≥ 50%",
+    "周邊血漿細胞 ≥ 20% 或 ≥ 2000/µL"
+   ],
+   "note": "9.78 daratumumab 條文未見 dFLC 項目，與其他條文不同 → 待核"
   },
-  "drugs": {
-    "V":   {"name": "Bortezomib", "article": "9.28", "lifetime": 16, "unit": "療程", "per_app": "每次 4 療程", "note": "暫停時剩餘療程可保留至復發再申請；4 療程後 M 蛋白不得上升"},
-    "T":   {"name": "Thalidomide", "article": "9.33", "lifetime": null, "unit": "", "per_app": "", "note": "只限新診斷：併 MP、併移植、或移植後併 pamidronate"},
-    "R":   {"name": "Lenalidomide", "article": "9.43", "lifetime": 36, "unit": "療程", "per_app": "每次 4 療程", "note": "Revlimid／Leavdo／Lelimide 終生 36；其他學名藥 24；每日 1 粒"},
-    "P":   {"name": "Pomalidomide", "article": "9.62", "lifetime": 10, "unit": "療程", "per_app": "首次 3、續 3", "note": "Pomalyst 10、Pomado 6"},
-    "K":   {"name": "Carfilzomib", "article": "9.75", "lifetime": 10, "unit": "療程", "per_app": "首次 4、續 3", "note": "不得併其他 PI、IMiD 或 daratumumab"},
-    "I":   {"name": "Ixazomib", "article": "9.77", "lifetime": 12, "unit": "療程", "per_app": "每次 4", "note": "只能併 lenalidomide"},
-    "D":   {"name": "Daratumumab", "article": "9.78", "lifetime": null, "unit": "次", "per_app": "第一線首次 12、續 4（共 16）；復發首次 10、續 4（共 22）", "note": "第一線用過後，後線不再給付；與 isatuximab 互斥（不耐受才可換）"},
-    "Isa": {"name": "Isatuximab", "article": "9.108", "lifetime": 26, "unit": "次", "per_app": "首次 10、續 4", "note": "須未曾用 daratumumab"},
-    "E":   {"name": "Elotuzumab", "article": "9.111", "lifetime": 10, "unit": "療程", "per_app": "首次 3、續 3", "note": "只併 Pd"},
-    "S":   {"name": "Selinexor", "article": "9.117", "lifetime": 8, "unit": "療程（5 週）", "per_app": "每次 4", "note": "併 Vd"},
-    "Elra":{"name": "Elranatamab", "article": "9.118", "lifetime": 39, "unit": "次（與 tec 合計）", "per_app": "每次 13", "note": "限血液或幹細胞移植專科醫師，且 2 年內受過雙特異性抗體課程"},
-    "Tec": {"name": "Teclistamab", "article": "9.119", "lifetime": 39, "unit": "次（與 elra 合計）", "per_app": "首次 30 mg×2＋153 mg×11；續 153 mg×13", "note": "條文無 115/12/1 標記"}
+  "PD_II": {
+   "name": "臨床症狀指標 II（至少一項）",
+   "items": [
+    "新骨病灶或漿細胞瘤",
+    "漿細胞瘤增大 ≥ 50%",
+    "校正鈣 > 11 mg/dL",
+    "Hb 無其他原因下降 ≥ 2 g/dL",
+    "eGFR 無其他原因下降 ≥ 25%",
+    "其他終端器官功能障礙"
+   ]
   },
-  "regimens": [
-    {"id":"DVTd","name":"D-VTd","setting":"1L-TE","drugs":["D","V","T"],"nhi":"covered","articles":["9.78","9.28","9.33"],
-     "requires":{"new_dx":true,"transplant":"eligible","start_criteria":true,"transplant_plan":true},
-     "caps":"dara 首次 12＋續 4（誘導＋鞏固共 16）",
-     "imwg":"可移植首選之一（四藥）","nccn":"未列為首選（首選為 D-VRd、Isa-VRd）",
-     "note":"台灣可移植者的給付首選；用了之後復發時健保不再給付抗 CD38"},
-    {"id":"VTd","name":"VTd","setting":"1L-TE","drugs":["V","T"],"nhi":"covered","articles":["9.28","9.33"],
-     "requires":{"new_dx":true,"transplant":"eligible","start_criteria":true},
-     "imwg":"三藥，可接受","nccn":"未列（VCd、VRd 列 useful）","note":"保留 dara 到復發的選項"},
-    {"id":"VCd","name":"VCd（及其他含 bortezomib 組合）","setting":"1L","drugs":["V"],"nhi":"covered","articles":["9.28"],
-     "requires":{"new_dx":true,"start_criteria":true},
-     "imwg":"腎衰竭或無法用 IMiD 時","nccn":"Useful in certain circumstances","note":"9.28 未限制併用藥物"},
-    {"id":"VMP","name":"VMP","setting":"1L-TI","drugs":["V"],"nhi":"covered","articles":["9.28"],
-     "requires":{"new_dx":true,"transplant":"ineligible","start_criteria":true},
-     "imwg":"不可移植的舊標準","nccn":"未列於 v2.2027 首選","note":""},
-    {"id":"MPT","name":"MPT","setting":"1L-TI","drugs":["T"],"nhi":"covered","articles":["9.33"],
-     "requires":{"new_dx":true,"transplant":"ineligible"},
-     "imwg":"已少用","nccn":"未列","note":""},
-    {"id":"Rd1L","name":"Rd（第一線）","setting":"1L-TI","drugs":["R"],"nhi":"covered","articles":["9.43"],
-     "requires":{"new_dx":true,"transplant":"ineligible","start_criteria":true},
-     "imwg":"不可移植標準骨幹","nccn":"Useful（cat 1）","note":"每 4 療程重評移植，可移植須停 Rd"},
-    {"id":"Tmaint","name":"Thalidomide＋pamidronate 維持","setting":"MAINT","drugs":["T"],"nhi":"covered","articles":["9.33"],
-     "requires":{"post_asct":true},
-     "imwg":"非首選（首選 len 維持）","nccn":"未列","note":"len 維持健保不給付"},
-
-    {"id":"Rd","name":"Rd（復發）","setting":"RR","drugs":["R"],"nhi":"covered","articles":["9.43"],
-     "requires":{"min_prior_lines":1,"PD_I":true,"PD_II":true},
-     "imwg":"len 未抗藥時可用；len refractory 不建議","nccn":"Useful（cat 1）","clinical_flag":"R_refractory",
-     "note":"條文未排除 len refractory，但臨床不合理"},
-    {"id":"Vd","name":"Vd／含 V 組合（用剩餘療程）","setting":"RR","drugs":["V"],"nhi":"covered","articles":["9.28"],
-     "requires":{"V_remaining":true},
-     "imwg":"V 未抗藥時","nccn":"Vd：Useful（cat 1）","clinical_flag":"V_refractory","note":"終生 16 療程跨線累計"},
-    {"id":"IRd","name":"IRd","setting":"RR","drugs":["I","R"],"nhi":"covered","articles":["9.77","9.43"],
-     "requires":{"min_prior_lines":1,"PD_I":true,"PD_II":true,"one_of":["不適合化療或針劑","bortezomib 失敗且心血管共病不能用 carfilzomib"],"high_risk_if_2L":true},
-     "imwg":"len 未抗藥、口服方便","nccn":"Preferred 或 Other（cat 1，分類待核）","clinical_flag":"R_refractory",
-     "note":"第 2 線需高風險染色體 del(17p)、t(4;14)、t(14;16) 或 1q21 擴增"},
-    {"id":"DVd","name":"DVd","setting":"RR","drugs":["D","V"],"nhi":"covered","articles":["9.78","9.28"],
-     "requires":{"min_prior_lines":1,"prior_any":["V","R"],"no_prior":["D","Isa"],"ecog_lt":2,"PD_I":true,"PD_II":true},
-     "imwg":"首次復發，len refractory 也可","nccn":"len-refractory 欄（cat 1）","clinical_flag":"V_refractory",
-     "note":"第一線用過 dara 者不給付"},
-    {"id":"DRd","name":"DRd","setting":"RR","drugs":["D","R"],"nhi":"covered","articles":["9.78","9.43"],
-     "requires":{"min_prior_lines":1,"prior_any":["V","R"],"no_prior":["D","Isa"],"ecog_lt":2,"PD_I":true,"PD_II":true},
-     "imwg":"首次復發、len 未抗藥時首選之一","nccn":"bortezomib-refractory 欄（cat 1）","clinical_flag":"R_refractory",
-     "note":""},
-    {"id":"IsaKd","name":"Isa-Kd","setting":"RR","drugs":["Isa","K"],"nhi":"covered","articles":["9.108","9.75"],
-     "requires":{"min_prior_lines":1,"prior_any":["V","R"],"no_prior":["D"],"ecog_lt":2,"PD_I":true},
-     "imwg":"首次復發，len refractory 首選之一","nccn":"len-／V-refractory 欄（cat 1）",
-     "note":"Kd 單用的 CrCl ≥ 50 不適用於 Isa-Kd 條文"},
-    {"id":"Kd","name":"Kd","setting":"RR","drugs":["K"],"nhi":"covered","articles":["9.75"],
-     "requires":{"prior_all":["V","R"],"ecog_lt":2,"crcl_min":50,"PD_I":true},
-     "imwg":"可用，三藥優於二藥","nccn":"Useful（cat 1）","note":"V、R 都用過（不耐受或惡化）"},
-    {"id":"Pd","name":"Pd","setting":"RR","drugs":["P"],"nhi":"covered","articles":["9.62"],
-     "requires":{"min_prior_lines":2,"prior_all":["V","R"],"refractory_last":true,"PD_I":true},
-     "imwg":"len refractory 後骨幹","nccn":"Useful（cat 1）","note":"最後一線治療中或結束 60 天內惡化"},
-    {"id":"EPd","name":"EPd","setting":"RR","drugs":["E","P"],"nhi":"covered","articles":["9.111","9.62"],
-     "requires":{"min_prior_lines":2,"prior_all":["R"],"prior_any":["V","K","I"],"refractory_last":true,"ecog_lt":2,"PD_I":true},
-     "imwg":"Pd 加第三藥","nccn":"Other recommended","note":"不得併 V、K、R"},
-    {"id":"SVd","name":"SVd","setting":"RR","drugs":["S","V"],"nhi":"covered","articles":["9.117","9.28"],
-     "requires":{"min_prior_lines":2,"ecog_lt":2,"PD_I":true,"V_remaining":true},
-     "imwg":"可用","nccn":"Preferred 或 Other（cat 1，分類待核）","clinical_flag":"V_refractory",
-     "note":"bortezomib 部分仍受 9.28 終生 16 療程限制 → 待核"},
-    {"id":"Tec","name":"Teclistamab","setting":"RR","drugs":["Tec"],"nhi":"covered","articles":["9.119"],
-     "requires":{"min_prior_lines":4,"prior_classes":["PI","IMiD","CD38"],"refractory_last":true,"ecog_le":2,"choose_one":"Elra"},
-     "imwg":"三類暴露後","nccn":"≥ 4 線：雙特異性抗體","note":"與 elranatamab 擇一（不耐受才可換），合計 39 次"},
-    {"id":"Elra","name":"Elranatamab","setting":"RR","drugs":["Elra"],"nhi":"covered","articles":["9.118"],
-     "requires":{"min_prior_lines":4,"prior_classes":["PI","IMiD","CD38"],"refractory_last":true,"ecog_le":2,"choose_one":"Tec"},
-     "imwg":"三類暴露後","nccn":"≥ 4 線：雙特異性抗體","note":"與 teclistamab 擇一，合計 39 次；有處方醫師資格限制"}
+  "START": "新診斷開始條件：骨髓漿細胞 ≥ 10% 或切片證實漿細胞瘤，加上至少一項：Cr > 2.0 或 eGFR < 40、Ca > 11.0、Hb < 10、影像溶骨病灶、骨髓漿細胞 ≥ 60%、FLC 比值 ≥ 100"
+ },
+ "classes": {
+  "PI": [
+   "V",
+   "K",
+   "I"
   ],
-  "not_covered": [
-    {"name":"D-VRd、Isa-VRd","why":"9.78 第一線只給 D-VTd；len 第一線只給不可移植 Rd","nccn":"可移植首選（cat 1）"},
-    {"name":"VRd（第一線）","why":"len 第一線只給不可移植者的 Rd（9.43）","nccn":"cat 1"},
-    {"name":"DRd（第一線）","why":"dara 第一線只給可移植 D-VTd","nccn":"不可移植首選（cat 1）"},
-    {"name":"Lenalidomide 維持","why":"9.43 無維持給付","nccn":"維持首選（cat 1）"},
-    {"name":"KRd、DKd、KPd","why":"9.75 只給 Kd、Isa-Kd；carfilzomib 不得併 IMiD 或 dara","nccn":"復發 cat 1（KRd、DKd）"},
-    {"name":"DPd、Isa-Pd、PVd","why":"9.62 只給 Pd、EPd；9.78 復發只給 DVd、DRd","nccn":"len-refractory 欄 cat 1"},
-    {"name":"Belantamab（BVd 等）","why":"無給付條文","nccn":"len-refractory 欄 cat 1（BVd）"},
-    {"name":"Talquetamab、Tec-Dara","why":"無給付條文；tec 條文只給單藥","nccn":"cat 1"},
-    {"name":"CAR-T（cilta-cel、ide-cel）","why":"無給付條文；cilta-cel 尚未引進台灣","nccn":"cat 1"},
-    {"name":"Venetoclax（t(11;14)）","why":"給付只限 CLL、AML","nccn":"Useful（限 t(11;14)）"},
-    {"name":"Bendamustine","why":"9.42 只限 CLL、和緩性 NHL","nccn":"Useful（≥ 4 線）"}
+  "IMiD": [
+   "T",
+   "R",
+   "P"
   ],
-  "supportive": [
-    {"name":"G-CSF 動員","article":"4.1.2.1","rule":"周邊血幹細胞動員收集可給付"},
-    {"name":"Plerixafor","article":"8.2.11","rule":"至少一次 G-CSF＋化療動員後 CD34⁺ < 2×10⁶/kg；原則 2 天，第 2 天仍不足可再 1 天（最多 3 天）"},
-    {"name":"Zoledronic acid 4 mg","article":"5.5.3.2.1","rule":"惡性腫瘤高血鈣（Ca > 11.0 或游離鈣 > 5.6 mg/dL），或 MM 併蝕骨性骨轉移"},
-    {"name":"Denosumab 120 mg","article":"5.5.4","rule":"MM 及乳癌、前列腺癌、肺癌併蝕骨性骨轉移"}
+  "CD38": [
+   "D",
+   "Isa"
   ]
+ },
+ "drugs": {
+  "V": {
+   "name": "Bortezomib",
+   "article": "9.28",
+   "lifetime": 16,
+   "unit": "療程",
+   "per_app": "每次 4 療程",
+   "note": "暫停時剩餘療程可保留至復發再申請；4 療程後 M 蛋白不得上升"
+  },
+  "T": {
+   "name": "Thalidomide",
+   "article": "9.33",
+   "lifetime": null,
+   "unit": "",
+   "per_app": "",
+   "note": "只限新診斷：併 MP、併移植、或移植後併 pamidronate"
+  },
+  "R": {
+   "name": "Lenalidomide",
+   "article": "9.43",
+   "lifetime": 36,
+   "unit": "療程",
+   "per_app": "每次 4 療程",
+   "note": "Revlimid／Leavdo／Lelimide 終生 36；其他學名藥 24；每日 1 粒"
+  },
+  "P": {
+   "name": "Pomalidomide",
+   "article": "9.62",
+   "lifetime": 10,
+   "unit": "療程",
+   "per_app": "首次 3、續 3",
+   "note": "Pomalyst 10、Pomado 6"
+  },
+  "K": {
+   "name": "Carfilzomib",
+   "article": "9.75",
+   "lifetime": 10,
+   "unit": "療程",
+   "per_app": "首次 4、續 3",
+   "note": "不得併其他 PI、IMiD 或 daratumumab"
+  },
+  "I": {
+   "name": "Ixazomib",
+   "article": "9.77",
+   "lifetime": 12,
+   "unit": "療程",
+   "per_app": "每次 4",
+   "note": "只能併 lenalidomide"
+  },
+  "D": {
+   "name": "Daratumumab",
+   "article": "9.78",
+   "lifetime": null,
+   "unit": "次",
+   "per_app": "第一線首次 12、續 4（共 16）；復發首次 10、續 4（共 22）",
+   "note": "第一線用過後，後線不再給付；與 isatuximab 互斥（不耐受才可換）"
+  },
+  "Isa": {
+   "name": "Isatuximab",
+   "article": "9.108",
+   "lifetime": 26,
+   "unit": "次",
+   "per_app": "首次 10、續 4",
+   "note": "須未曾用 daratumumab"
+  },
+  "E": {
+   "name": "Elotuzumab",
+   "article": "9.111",
+   "lifetime": 10,
+   "unit": "療程",
+   "per_app": "首次 3、續 3",
+   "note": "只併 Pd"
+  },
+  "S": {
+   "name": "Selinexor",
+   "article": "9.117",
+   "lifetime": 8,
+   "unit": "療程（5 週）",
+   "per_app": "每次 4",
+   "note": "併 Vd"
+  },
+  "Elra": {
+   "name": "Elranatamab",
+   "article": "9.118",
+   "lifetime": 39,
+   "unit": "次（與 tec 合計）",
+   "per_app": "每次 13",
+   "note": "限血液或幹細胞移植專科醫師，且 2 年內受過雙特異性抗體課程"
+  },
+  "Tec": {
+   "name": "Teclistamab",
+   "article": "9.119",
+   "lifetime": 39,
+   "unit": "次（與 elra 合計）",
+   "per_app": "首次 30 mg×2＋153 mg×11；續 153 mg×13",
+   "note": "條文無 115/12/1 標記"
+  },
+  "Bela": {
+   "name": "Belantamab mafodotin",
+   "article": "—",
+   "lifetime": null,
+   "unit": "",
+   "per_app": "",
+   "note": "無給付"
+  },
+  "CART": {
+   "name": "BCMA CAR-T",
+   "article": "—",
+   "lifetime": null,
+   "unit": "",
+   "per_app": "",
+   "note": "無給付"
+  },
+  "Tal": {
+   "name": "Talquetamab",
+   "article": "—",
+   "lifetime": null,
+   "unit": "",
+   "per_app": "",
+   "note": "無給付"
+  },
+  "Ven": {
+   "name": "Venetoclax",
+   "article": "—",
+   "lifetime": null,
+   "unit": "",
+   "per_app": "",
+   "note": "MM 無給付"
+  }
+ },
+ "record_drugs": [
+  "V",
+  "K",
+  "I",
+  "T",
+  "R",
+  "P",
+  "D",
+  "Isa",
+  "E",
+  "S",
+  "Tec",
+  "Elra"
+ ],
+ "regimens": [
+  {
+   "id": "DVTd",
+   "name": "D-VTd",
+   "full": "Daratumumab＋Bortezomib＋Thalidomide＋Dexamethasone",
+   "stage": [
+    "ND_TE"
+   ],
+   "drugs": [
+    "D",
+    "V",
+    "T"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.78",
+    "9.28",
+    "9.33"
+   ],
+   "req": {
+    "start": true,
+    "transplant_plan": true
+   },
+   "caps": "dara 首次 12 次（附移植計畫）＋續 4 次，誘導＋鞏固共 16 次",
+   "rec": "yes",
+   "imwg": "可移植者四藥誘導選項之一（CASSIOPEIA）",
+   "nccn": "未列為首選；首選為 D-VRd、Isa-VRd",
+   "tips": "台灣可移植者唯一給付的四藥；第一線用 dara 後，復發時健保不再給付抗 CD38（DVd、DRd、Isa-Kd 都不行）。"
+  },
+  {
+   "id": "VTd",
+   "name": "VTd",
+   "full": "Bortezomib＋Thalidomide＋Dexamethasone",
+   "stage": [
+    "ND_TE"
+   ],
+   "drugs": [
+    "V",
+    "T"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.28",
+    "9.33"
+   ],
+   "req": {
+    "start": true
+   },
+   "rec": "cond",
+   "imwg": "三藥誘導，深度不及四藥",
+   "nccn": "未列（VRd、VCd 為 useful）",
+   "tips": "不用 dara 可把抗 CD38 留到第一次復發（DVd、DRd、Isa-Kd）。thalidomide 注意神經病變、便秘、血栓。"
+  },
+  {
+   "id": "VCd",
+   "name": "VCd",
+   "full": "Bortezomib＋Cyclophosphamide＋Dexamethasone（及其他含 bortezomib 組合）",
+   "stage": [
+    "ND_TE",
+    "ND_TI"
+   ],
+   "drugs": [
+    "V"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.28"
+   ],
+   "req": {
+    "start": true
+   },
+   "rec": "cond",
+   "imwg": "急性腎衰竭或暫不能用 IMiD 時",
+   "nccn": "Useful in certain circumstances",
+   "tips": "9.28 沒有限制併用藥；腎功能差、等 FISH 結果時常先用。"
+  },
+  {
+   "id": "VMP",
+   "name": "VMP",
+   "full": "Bortezomib＋Melphalan＋Prednisone",
+   "stage": [
+    "ND_TI"
+   ],
+   "drugs": [
+    "V"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.28"
+   ],
+   "req": {
+    "start": true
+   },
+   "rec": "cond",
+   "imwg": "不可移植的舊標準（VISTA）",
+   "nccn": "v2.2027 未列於首選",
+   "tips": "口服 melphalan 會傷幹細胞，只用於確定不移植者。"
+  },
+  {
+   "id": "MPT",
+   "name": "MPT",
+   "full": "Melphalan＋Prednisone＋Thalidomide",
+   "stage": [
+    "ND_TI"
+   ],
+   "drugs": [
+    "T"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.33"
+   ],
+   "req": {
+    "start": true
+   },
+   "rec": "no",
+   "imwg": "已少用",
+   "nccn": "未列",
+   "tips": "療效與耐受性不如含 bortezomib 或 lenalidomide 的方案。"
+  },
+  {
+   "id": "Rd1L",
+   "name": "Rd（第一線）",
+   "full": "Lenalidomide＋Dexamethasone",
+   "stage": [
+    "ND_TI"
+   ],
+   "drugs": [
+    "R"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.43"
+   ],
+   "req": {
+    "start": true
+   },
+   "caps": "每 4 療程重評移植；可移植須停 Rd",
+   "rec": "cond",
+   "imwg": "不可移植的骨幹，現多加 dara 或 bortezomib",
+   "nccn": "Useful（cat 1）",
+   "tips": "len 依 CrCl 減量；需血栓預防。"
+  },
+  {
+   "id": "Tmaint",
+   "name": "Thal＋pamidronate 維持",
+   "full": "Thalidomide＋Pamidronate（自體移植後）",
+   "stage": [
+    "MAINT"
+   ],
+   "drugs": [
+    "T"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.33"
+   ],
+   "req": {},
+   "rec": "cond",
+   "imwg": "非首選（首選 lenalidomide 維持）",
+   "nccn": "未列",
+   "tips": "健保唯一給付的維持；神經病變常限制使用時間。"
+  },
+  {
+   "id": "Rd",
+   "name": "Rd",
+   "full": "Lenalidomide＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "R"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.43"
+   ],
+   "req": {
+    "min_prior": 1,
+    "pd": [
+     "I",
+     "II"
+    ],
+    "remaining": [
+     "R"
+    ]
+   },
+   "rec": "cond",
+   "imwg": "len 未抗藥時可用；指引偏好三藥",
+   "nccn": "Useful（cat 1）",
+   "tips": "條文沒有排除 len 抗藥者，但抗藥時臨床不合理。"
+  },
+  {
+   "id": "Vd",
+   "name": "Vd（含 V 組合）",
+   "full": "Bortezomib＋Dexamethasone（或其他含 bortezomib 組合）",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "V"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.28"
+   ],
+   "req": {
+    "min_prior": 1,
+    "remaining": [
+     "V"
+    ]
+   },
+   "rec": "cond",
+   "imwg": "V 未抗藥時；指引偏好三藥",
+   "nccn": "Vd：Useful（cat 1）",
+   "tips": "未用過 bortezomib 者也可申請；用過者用剩餘療程（終生 16 療程跨線累計）。"
+  },
+  {
+   "id": "IRd",
+   "name": "IRd",
+   "full": "Ixazomib＋Lenalidomide＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "I",
+    "R"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.77",
+    "9.43"
+   ],
+   "req": {
+    "min_prior": 1,
+    "pd": [
+     "I",
+     "II"
+    ],
+    "ixa_cond": true,
+    "high_risk_if_2L": true,
+    "remaining": [
+     "I",
+     "R"
+    ]
+   },
+   "rec": "yes",
+   "imwg": "len 未抗藥、全口服",
+   "nccn": "cat 1（分類待核）",
+   "tips": "第 2 線要高風險染色體；全口服適合不便回診者。"
+  },
+  {
+   "id": "DVd",
+   "name": "DVd",
+   "full": "Daratumumab＋Bortezomib＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "D",
+    "V"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.78",
+    "9.28"
+   ],
+   "req": {
+    "min_prior": 1,
+    "prior_any": [
+     "V",
+     "R"
+    ],
+    "no_prior": [
+     "D",
+     "Isa"
+    ],
+    "ecog_lt": 2,
+    "pd": [
+     "I",
+     "II"
+    ],
+    "remaining": [
+     "V"
+    ]
+   },
+   "caps": "dara 首次 10 次、續 4 次，共 22 次",
+   "rec": "yes",
+   "imwg": "首次復發，len 抗藥也可用（CASTOR）",
+   "nccn": "len-refractory 欄（cat 1）",
+   "tips": "第一線沒用 dara 的人才能申請。"
+  },
+  {
+   "id": "DRd",
+   "name": "DRd",
+   "full": "Daratumumab＋Lenalidomide＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "D",
+    "R"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.78",
+    "9.43"
+   ],
+   "req": {
+    "min_prior": 1,
+    "prior_any": [
+     "V",
+     "R"
+    ],
+    "no_prior": [
+     "D",
+     "Isa"
+    ],
+    "ecog_lt": 2,
+    "pd": [
+     "I",
+     "II"
+    ],
+    "remaining": [
+     "R"
+    ]
+   },
+   "caps": "dara 首次 10 次、續 4 次，共 22 次",
+   "rec": "yes",
+   "imwg": "首次復發、len 未抗藥時首選之一（POLLUX）",
+   "nccn": "V-refractory 欄（cat 1）",
+   "tips": "len 抗藥（例如維持中復發）時不適合。"
+  },
+  {
+   "id": "IsaKd",
+   "name": "Isa-Kd",
+   "full": "Isatuximab＋Carfilzomib＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "Isa",
+    "K"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.108",
+    "9.75"
+   ],
+   "req": {
+    "min_prior": 1,
+    "prior_any": [
+     "V",
+     "R"
+    ],
+    "no_prior": [
+     "D"
+    ],
+    "ecog_lt": 2,
+    "pd": [
+     "I"
+    ],
+    "remaining": [
+     "Isa",
+     "K"
+    ]
+   },
+   "caps": "isa 首次 10、續 4，共 26 次；carfilzomib 共 10 療程",
+   "rec": "yes",
+   "imwg": "首次復發、len 抗藥首選之一（IKEMA）",
+   "nccn": "len-／V-refractory 欄（cat 1）",
+   "tips": "carfilzomib 注意心衰竭、高血壓；不可用過 daratumumab。"
+  },
+  {
+   "id": "Kd",
+   "name": "Kd",
+   "full": "Carfilzomib＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "K"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.75"
+   ],
+   "req": {
+    "prior_all": [
+     "V",
+     "R"
+    ],
+    "ecog_lt": 2,
+    "crcl_min": 50,
+    "pd": [
+     "I"
+    ],
+    "remaining": [
+     "K"
+    ]
+   },
+   "rec": "cond",
+   "imwg": "可用；指引偏好三藥",
+   "nccn": "Useful（cat 1）",
+   "tips": "CrCl ≥ 50；監測血壓、心臟功能。"
+  },
+  {
+   "id": "Pd",
+   "name": "Pd",
+   "full": "Pomalidomide＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "P"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.62"
+   ],
+   "req": {
+    "min_prior": 2,
+    "prior_all": [
+     "V",
+     "R"
+    ],
+    "refractory_last": true,
+    "pd": [
+     "I"
+    ],
+    "remaining": [
+     "P"
+    ]
+   },
+   "rec": "cond",
+   "imwg": "len 抗藥後的骨幹；指引偏好再加一藥",
+   "nccn": "Useful（cat 1）",
+   "tips": "需最後一線治療中或停藥 60 天內惡化。"
+  },
+  {
+   "id": "EPd",
+   "name": "EPd",
+   "full": "Elotuzumab＋Pomalidomide＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "E",
+    "P"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.111",
+    "9.62"
+   ],
+   "req": {
+    "min_prior": 2,
+    "prior_all": [
+     "R"
+    ],
+    "prior_any": [
+     "V",
+     "K",
+     "I"
+    ],
+    "refractory_last": true,
+    "ecog_lt": 2,
+    "pd": [
+     "I"
+    ],
+    "remaining": [
+     "E",
+     "P"
+    ]
+   },
+   "rec": "yes",
+   "imwg": "Pd 加第三藥（ELOQUENT-3）",
+   "nccn": "Other recommended",
+   "tips": "不得併 V、K、R；感染風險。"
+  },
+  {
+   "id": "SVd",
+   "name": "SVd",
+   "full": "Selinexor＋Bortezomib＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "S",
+    "V"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.117",
+    "9.28"
+   ],
+   "req": {
+    "min_prior": 2,
+    "ecog_lt": 2,
+    "pd": [
+     "I"
+    ],
+    "remaining": [
+     "S",
+     "V"
+    ]
+   },
+   "rec": "yes",
+   "imwg": "可用（BOSTON）",
+   "nccn": "cat 1（分類待核）",
+   "tips": "噁心、疲倦、低血鈉、血小板低，需積極止吐；bortezomib 仍受 16 療程上限（待核）。"
+  },
+  {
+   "id": "Tec",
+   "name": "Teclistamab",
+   "full": "Teclistamab 單藥（BCMA×CD3 雙特異性抗體）",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "Tec"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.119"
+   ],
+   "req": {
+    "min_prior": 4,
+    "prior_classes": [
+     "PI",
+     "IMiD",
+     "CD38"
+    ],
+    "refractory_last": true,
+    "ecog_le": 2,
+    "choose_one": "Elra",
+    "remaining": [
+     "Tec"
+    ]
+   },
+   "caps": "與 elranatamab 合計 39 次",
+   "rec": "yes",
+   "imwg": "三類暴露後",
+   "nccn": "≥ 4 線：雙特異性抗體",
+   "tips": "CRS、感染與低 IgG；擇一後只有不耐受才能換。"
+  },
+  {
+   "id": "Elra",
+   "name": "Elranatamab",
+   "full": "Elranatamab 單藥（BCMA×CD3 雙特異性抗體）",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "Elra"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.118"
+   ],
+   "req": {
+    "min_prior": 4,
+    "prior_classes": [
+     "PI",
+     "IMiD",
+     "CD38"
+    ],
+    "refractory_last": true,
+    "ecog_le": 2,
+    "choose_one": "Tec",
+    "remaining": [
+     "Elra"
+    ]
+   },
+   "caps": "與 teclistamab 合計 39 次",
+   "rec": "yes",
+   "imwg": "三類暴露後",
+   "nccn": "≥ 4 線：雙特異性抗體",
+   "tips": "固定劑量；有處方醫師資格限制。"
+  },
+  {
+   "id": "DVRd",
+   "name": "D-VRd",
+   "full": "Daratumumab＋Bortezomib＋Lenalidomide＋Dexamethasone",
+   "stage": [
+    "ND_TE",
+    "ND_TI"
+   ],
+   "drugs": [
+    "D",
+    "V",
+    "R"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {},
+   "why_not": "dara 第一線只給 D-VTd；len 第一線只給不可移植 Rd",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "可移植首選（cat 1）；不可移植 < 80 歲非衰弱首選",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "IsaVRd",
+   "name": "Isa-VRd",
+   "full": "Isatuximab＋Bortezomib＋Lenalidomide＋Dexamethasone",
+   "stage": [
+    "ND_TE",
+    "ND_TI"
+   ],
+   "drugs": [
+    "Isa",
+    "V",
+    "R"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {},
+   "why_not": "isatuximab 只給 Isa-Kd；len 第一線只給 Rd",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "可移植首選（cat 1）",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "VRd1L",
+   "name": "VRd（第一線）",
+   "full": "Bortezomib＋Lenalidomide＋Dexamethasone",
+   "stage": [
+    "ND_TE",
+    "ND_TI"
+   ],
+   "drugs": [
+    "V",
+    "R"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {},
+   "why_not": "bortezomib 可給付，但 len 第一線只給不可移植者的 Rd（9.43）→ len 自費",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "cat 1",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "DRd1L",
+   "name": "DRd（第一線）",
+   "full": "Daratumumab＋Lenalidomide＋Dexamethasone",
+   "stage": [
+    "ND_TI"
+   ],
+   "drugs": [
+    "D",
+    "R"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {},
+   "why_not": "dara 第一線只給可移植者 D-VTd",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "不可移植首選（cat 1）",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "Rmaint",
+   "name": "Lenalidomide 維持",
+   "full": "Lenalidomide 單藥維持",
+   "stage": [
+    "MAINT"
+   ],
+   "drugs": [
+    "R"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {},
+   "why_not": "9.43 沒有維持給付",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "維持首選（cat 1）",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "KRd",
+   "name": "KRd",
+   "full": "Carfilzomib＋Lenalidomide＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "K",
+    "R"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {
+    "min_prior": 1
+   },
+   "why_not": "9.75 只給 Kd、Isa-Kd；carfilzomib 不得併 IMiD",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "V-refractory 欄（cat 1）",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "DKd",
+   "name": "DKd",
+   "full": "Daratumumab＋Carfilzomib＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "D",
+    "K"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {
+    "min_prior": 1
+   },
+   "why_not": "9.75 不得併 daratumumab；9.78 復發只給 DVd、DRd",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "len-／V-refractory 欄（cat 1）",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "DPd",
+   "name": "DPd",
+   "full": "Daratumumab＋Pomalidomide＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "D",
+    "P"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {
+    "min_prior": 1
+   },
+   "why_not": "9.62 只給 Pd、EPd；9.78 復發只給 DVd、DRd",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "len-refractory 欄（cat 1）",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "IsaPd",
+   "name": "Isa-Pd",
+   "full": "Isatuximab＋Pomalidomide＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "Isa",
+    "P"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {
+    "min_prior": 1
+   },
+   "why_not": "9.108 只給 Isa-Kd",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "len-refractory 欄（cat 1）",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "PVd",
+   "name": "PVd",
+   "full": "Pomalidomide＋Bortezomib＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "P",
+    "V"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {
+    "min_prior": 1
+   },
+   "why_not": "9.62 不得併 PI",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "cat 1（分類待核）",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "KPd",
+   "name": "KPd",
+   "full": "Carfilzomib＋Pomalidomide＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "K",
+    "P"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {
+    "min_prior": 1
+   },
+   "why_not": "9.75、9.62 皆不得併用",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "len-／V-／CD38-refractory 欄",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "BVd",
+   "name": "Belantamab＋Vd（BVd）",
+   "full": "Belantamab mafodotin＋Bortezomib＋Dexamethasone",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "Bela",
+    "V"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {
+    "min_prior": 2,
+    "prior_classes": [
+     "PI",
+     "IMiD"
+    ]
+   },
+   "why_not": "無給付條文",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "len-refractory 欄（cat 1）；FDA 限 ≥ 2 線",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "TecD",
+   "name": "Tec-Dara",
+   "full": "Teclistamab＋Daratumumab",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "Tec",
+    "D"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {
+    "min_prior": 1,
+    "prior_all": [
+     "R"
+    ],
+    "prior_classes": [
+     "PI"
+    ]
+   },
+   "why_not": "9.119 只給 teclistamab 單藥、≥ 4 線",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "cat 1（MajesTEC-3）",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "Cilta",
+   "name": "Cilta-cel（CAR-T）",
+   "full": "Ciltacabtagene autoleucel",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "CART"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {
+    "min_prior": 1,
+    "prior_all": [
+     "R"
+    ],
+    "prior_classes": [
+     "PI"
+    ],
+    "refr_any": [
+     "R"
+    ]
+   },
+   "why_not": "無給付條文；台灣尚未引進",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "cat 1（CARTITUDE-4，len 抗藥）",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "Tal",
+   "name": "Talquetamab",
+   "full": "Talquetamab（GPRC5D×CD3）",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "Tal"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {
+    "min_prior": 4
+   },
+   "why_not": "無給付條文",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "≥ 4 線雙特異性抗體",
+   "tips": "",
+   "t1114": false
+  },
+  {
+   "id": "Ven",
+   "name": "Venetoclax 組合",
+   "full": "Venetoclax＋Dexamethasone（± D 或 PI）",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "Ven"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {
+    "min_prior": 1
+   },
+   "why_not": "給付只限 CLL、AML",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "限 t(11;14)：Useful",
+   "tips": "",
+   "t1114": true
+  }
+ ],
+ "supportive": [
+  {
+   "name": "G-CSF 動員",
+   "article": "4.1.2.1",
+   "rule": "周邊血幹細胞動員收集可給付"
+  },
+  {
+   "name": "Plerixafor",
+   "article": "8.2.11",
+   "rule": "至少一次 G-CSF＋化療動員後 CD34⁺ < 2×10⁶/kg；原則 2 天，第 2 天仍不足可再 1 天（最多 3 天）"
+  },
+  {
+   "name": "Zoledronic acid 4 mg",
+   "article": "5.5.3.2.1",
+   "rule": "惡性腫瘤高血鈣（Ca > 11.0 或游離鈣 > 5.6 mg/dL），或 MM 併蝕骨性骨轉移"
+  },
+  {
+   "name": "Denosumab 120 mg",
+   "article": "5.5.4",
+   "rule": "MM 及乳癌、前列腺癌、肺癌併蝕骨性骨轉移"
+  }
+ ]
 }
