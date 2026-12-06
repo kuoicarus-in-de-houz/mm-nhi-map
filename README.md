@@ -14,3 +14,7 @@
 - `data/watch.json`：每日自動檢查健保第 9 節全文 PDF 是否更新（`.github/workflows/watch.yml`）。偵測到變動時 `changed_since_review` 會變成 true，網站頁首亮警示；核對完規則後改回 false。
 - 測試：`node tests/cases.js`（10 個情境：新診斷、誘導反應不佳／原發抗藥、延後移植、不可移植持續、復發含生化復發與用藥不確定）
 - 時間一律為台灣時間，精確到分。
+
+## 版本
+- 目前版本見 `data/version.json` 與 `CHANGELOG.md`；每版有同名 Git 標籤，可隨時退回。
+- 修改時：更新 `data/version.json`、在 `CHANGELOG.md` 新增一段、把 `index.html` 裡的 `?v=` 改成新版號，合併後打標籤。

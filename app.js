@@ -5,6 +5,8 @@
   try { rules = await (await fetch("data/rules.json", { cache: "no-cache" })).json(); }
   catch (e) { $("banner").textContent = "無法讀取規則表"; return; }
   try { watch = await (await fetch("data/watch.json", { cache: "no-cache" })).json(); } catch (e) {}
+  let ver = null;
+  try { ver = await (await fetch("data/version.json", { cache: "no-cache" })).json(); } catch (e) {}
 
   // 頁首：資料新鮮度（台灣時間，精確到分）
   const b = $("banner");
@@ -16,6 +18,7 @@
     b.className = "banner ok";
     b.innerHTML = `✓ 健保規則核對：${esc(rules.meta.checked)}（台灣時間）${auto}`;
   }
+  if (ver) $("verline").textContent = `網站版本 ${ver.version}（${ver.date}）`;
   $("srcline").innerHTML = `依據：<a href="${esc(rules.meta.nhi_source)}" target="_blank" rel="noopener">健保署藥品給付規定第 9 節</a>；指引：${esc(Object.values(rules.meta.guideline_sources).join("；"))}`;
 
   // 狀態
