@@ -10,45 +10,51 @@
 <main>
   <header>
     <h1>MM 健保給付地圖</h1>
-    <p class="sub">多發性骨髓瘤用藥：依病人現況即時判斷健保給付與指引建議</p>
+    <p class="sub">適用對象：需要治療的多發性骨髓瘤。依病人現況即時判斷健保給付與指引建議。</p>
     <div id="banner" class="banner">讀取健保資料中…</div>
   </header>
 
   <section class="card">
     <h2><span class="num">1</span>病人現況</h2>
-    <div class="seg" id="stage">
-      <button data-v="ND_TE">新診斷・可移植</button>
-      <button data-v="ND_TI">新診斷・不可移植</button>
-      <button data-v="MAINT">移植後維持</button>
-      <button data-v="RR">復發</button>
+    <div class="seg" id="stage"></div>
+    <p id="stageDef" class="def"></p>
+    <div id="teRow" class="row" hidden>
+      <span class="lbl">移植評估</span>
+      <div class="seg small" id="te"><button data-v="1" type="button">可移植</button><button data-v="0" type="button">不可移植</button></div>
     </div>
-    <div id="rrOnly" class="row">
-      <label>第幾次復發（＝先前線數）
+    <div id="rrRow" hidden>
+      <label id="relapseLbl" class="row">第幾次復發（＝先前線數）
         <select id="relapse"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option value="6">6 以上</option></select>
       </label>
+      <div class="row"><span class="lbl">惡化類型</span>
+        <div class="seg small" id="rrType"></div></div>
+      <p id="rrDef" class="def"></p>
+      <p class="def"><button class="link" data-def="PD_I" type="button">疾病惡化指標 I</button>・<button class="link" data-def="PD_II" type="button">臨床症狀指標 II</button> 的條文定義</p>
     </div>
     <div class="grid2">
       <label>ECOG <select id="ecog"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
       <label>CrCl（mL/min） <input id="crcl" type="number" inputmode="numeric" min="0" max="200" placeholder="未填"></label>
     </div>
     <div class="checks">
-      <label><input type="checkbox" id="startCriteria" checked> 符合新診斷開始條件</label>
-      <label><input type="checkbox" id="pd1"> 符合疾病惡化指標 I <button class="info" data-def="PD_I" aria-label="說明">?</button></label>
-      <label><input type="checkbox" id="pd2"> 符合臨床症狀指標 II <button class="info" data-def="PD_II" aria-label="說明">?</button></label>
-      <label><input type="checkbox" id="frail"> 體弱或不適合三藥（ECOG ≥ 3 自動視為體弱）</label>
-      <label><input type="checkbox" id="highRisk"> 高風險染色體（del(17p)、t(4;14)、t(14;16)、1q21 擴增）</label>
-      <label><input type="checkbox" id="t1114"> t(11;14)</label>
-      <label><input type="checkbox" id="ixaCond"> 不適合化療或針劑，或 bortezomib 失敗且心血管共病不能用 carfilzomib（IRd 條件）</label>
+      <label><input type="checkbox" id="startCriteria" checked> <span>符合新診斷開始條件</span></label>
+      <label><input type="checkbox" id="frail"> <span>體弱或不適合三藥<small>由醫師判斷，可參考 IMWG frailty score 或 ECOG ≥ 2</small></span></label>
+      <label><input type="checkbox" id="highRisk"> <span>健保 9.77 高風險染色體<small>任一：del(17p)、t(4;14)、t(14;16)、1q21 擴增；以最近一次 FISH 為準（健保認定待核）。這不是 IMWG 2025 的高風險定義。</small></span></label>
+      <label><input type="checkbox" id="t1114"> <span>t(11;14)<small>只影響指引判斷（venetoclax），健保無相關條文</small></span></label>
+      <label><input type="checkbox" id="ixaCond"> <span>不適合化療或針劑，或 bortezomib 失敗且心血管共病不能用 carfilzomib<small>IRd（9.77）的條件</small></span></label>
     </div>
     <div id="defBox" class="defbox" hidden></div>
   </section>
 
   <section class="card">
     <h2><span class="num">2</span>用藥紀錄</h2>
-    <p class="hint">點狀態切換：沒用過 → 用過 → 抗藥。「最後一線」打勾；已用療程數選填，填了才算剩餘額度。</p>
-    <div class="medhead"><span>藥物</span><span>最後一線</span><span>狀態</span><span>已用</span></div>
+    <h3>過去用過的藥</h3>
+    <p class="hint">填整個病史，用來判斷條文的前線條件與計算健保剩餘療程。點狀態切換：沒用過 → 用過 → 抗藥 → 不確定；已用數量選填。Daratumumab 上限第一線 16 次、復發 22 次；teclistamab 與 elranatamab 合計 39 次。</p>
+    <div class="medhead"><span>藥物</span><span>狀態</span><span>已用</span></div>
     <div id="meds"></div>
-    <button id="reset" class="ghost">全部清除</button>
+    <h3 id="lastTitle">這次復發前正在用的方案</h3>
+    <p class="hint" id="lastHint">只勾最近一線的藥，用來判斷是否在該方案上惡化。</p>
+    <div id="lastChips" class="chips"></div>
+    <button id="reset" class="ghost" type="button">全部清除</button>
   </section>
 
   <section class="card">
@@ -68,7 +74,7 @@
   </section>
 
   <footer>
-    <p>本工具僅供學習與臨床討論，實際申請以健保署公告原文與事前審查結果為準；處方決定請依醫師臨床判斷。</p>
+    <p>本工具僅供學習與臨床討論。網站只判斷是否「符合給付條文」，實際仍須事前審查與檢附資料，以健保署公告原文為準；處方決定請依醫師臨床判斷。</p>
     <p id="srcline"></p>
   </footer>
 </main>

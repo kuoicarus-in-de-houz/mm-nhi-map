@@ -3,7 +3,7 @@
   "title": "MM 台灣健保給付規則表",
   "nhi_version": "健保署藥品給付規定第 9 節全文（含 115/12/1 修訂標記）",
   "nhi_source": "https://www.nhi.gov.tw/ch/dl-55685-99c675b771ab4b2789c891bc8db447ce-1.pdf",
-  "checked": "2026-12-06",
+  "checked": "2026-12-06 21:57",
   "guideline_sources": {
    "IMWG": "Moreau P, et al. Lancet Oncol 2021 RRMM 建議（初稿對照，待核）",
    "NCCN": "NCCN Multiple Myeloma v2.2027（2026/9/24）；依廠商整理版面解析，部分分類待核"
@@ -108,7 +108,9 @@
    "lifetime": null,
    "unit": "次",
    "per_app": "第一線首次 12、續 4（共 16）；復發首次 10、續 4（共 22）",
-   "note": "第一線用過後，後線不再給付；與 isatuximab 互斥（不耐受才可換）"
+   "note": "第一線用過後，後線不再給付；與 isatuximab 互斥（不耐受才可換）",
+   "cap_label": "16/22",
+   "cap_note_long": "第一線 16 次、復發 22 次"
   },
   "Isa": {
    "name": "Isatuximab",
@@ -130,7 +132,7 @@
    "name": "Selinexor",
    "article": "9.117",
    "lifetime": 8,
-   "unit": "療程（5 週）",
+   "unit": "療程",
    "per_app": "每次 4",
    "note": "併 Vd"
   },
@@ -138,17 +140,19 @@
    "name": "Elranatamab",
    "article": "9.118",
    "lifetime": 39,
-   "unit": "次（與 tec 合計）",
+   "unit": "次",
    "per_app": "每次 13",
-   "note": "限血液或幹細胞移植專科醫師，且 2 年內受過雙特異性抗體課程"
+   "note": "限血液或幹細胞移植專科醫師，且 2 年內受過雙特異性抗體課程",
+   "cap_note": "合計"
   },
   "Tec": {
    "name": "Teclistamab",
    "article": "9.119",
    "lifetime": 39,
-   "unit": "次（與 elra 合計）",
+   "unit": "次",
    "per_app": "首次 30 mg×2＋153 mg×11；續 153 mg×13",
-   "note": "條文無 115/12/1 標記"
+   "note": "條文無 115/12/1 標記",
+   "cap_note": "合計"
   },
   "Bela": {
    "name": "Belantamab mafodotin",
@@ -345,7 +349,8 @@
    "name": "Thal＋pamidronate 維持",
    "full": "Thalidomide＋Pamidronate（自體移植後）",
    "stage": [
-    "MAINT"
+    "MAINT",
+    "DEFER"
    ],
    "drugs": [
     "T"
@@ -354,11 +359,38 @@
    "articles": [
     "9.33"
    ],
-   "req": {},
+   "req": {
+    "post_asct": true
+   },
    "rec": "cond",
    "imwg": "非首選（首選 lenalidomide 維持）",
    "nccn": "未列",
    "tips": "健保唯一給付的維持；神經病變常限制使用時間。"
+  },
+  {
+   "id": "RdCont",
+   "name": "Rd 持續",
+   "full": "Lenalidomide＋Dexamethasone（不可移植者持續到惡化）",
+   "stage": [
+    "TI_CONT"
+   ],
+   "drugs": [
+    "R"
+   ],
+   "nhi": true,
+   "articles": [
+    "9.43"
+   ],
+   "req": {
+    "remaining": [
+     "R"
+    ]
+   },
+   "caps": "每次申請 4 療程，M 蛋白不得上升；終生 36 療程",
+   "rec": "cond",
+   "imwg": "FIRST、MAIA 對照組；現多以 DRd 持續",
+   "nccn": "Useful（cat 1）",
+   "tips": "受終生療程上限限制，實際約 2–3 年；len 依 CrCl 減量。"
   },
   {
    "id": "Rd",
@@ -854,7 +886,8 @@
    "name": "DRd（第一線）",
    "full": "Daratumumab＋Lenalidomide＋Dexamethasone",
    "stage": [
-    "ND_TI"
+    "ND_TI",
+    "TI_CONT"
    ],
    "drugs": [
     "D",
@@ -875,7 +908,8 @@
    "name": "Lenalidomide 維持",
    "full": "Lenalidomide 單藥維持",
    "stage": [
-    "MAINT"
+    "MAINT",
+    "DEFER"
    ],
    "drugs": [
     "R"
@@ -1180,6 +1214,73 @@
    "name": "Denosumab 120 mg",
    "article": "5.5.4",
    "rule": "MM 及乳癌、前列腺癌、肺癌併蝕骨性骨轉移"
+  }
+ ],
+ "stages": [
+  {
+   "id": "ND_TE",
+   "label": "新診斷・可移植",
+   "group": "first",
+   "def": "新診斷、需要治療，評估適合自體幹細胞移植。"
+  },
+  {
+   "id": "ND_TI",
+   "label": "新診斷・不可移植",
+   "group": "first",
+   "def": "新診斷、需要治療，評估不適合自體幹細胞移植（年齡、體能、共病）。"
+  },
+  {
+   "id": "IND_POOR",
+   "label": "誘導中・反應不佳",
+   "group": "induction",
+   "def": "誘導治療中，反應未達預期（例如約 4 療程仍未達 PR 或未達 VGPR），但沒有疾病惡化。IMWG：未符合 PD 定義者不算治療失敗。"
+  },
+  {
+   "id": "IND_REFR",
+   "label": "誘導中・原發性抗藥",
+   "group": "induction",
+   "def": "IMWG：第一線治療中、或最後一劑後 60 天內疾病惡化（primary refractory），視為第一線治療失敗。"
+  },
+  {
+   "id": "MAINT",
+   "label": "移植後維持",
+   "group": "maint",
+   "def": "自體幹細胞移植（± 鞏固）後，疾病未惡化，進入維持治療。"
+  },
+  {
+   "id": "DEFER",
+   "label": "可移植・延後移植",
+   "group": "maint",
+   "def": "適合移植但選擇延後或不移植；誘導後收集幹細胞保存，直接進入維持，惡化時再考慮移植。"
+  },
+  {
+   "id": "TI_CONT",
+   "label": "不可移植・持續治療",
+   "group": "maint",
+   "def": "不可移植者在第一線方案上持續治療到惡化（例如 Rd 持續），或減量後維持。"
+  },
+  {
+   "id": "RR",
+   "label": "復發",
+   "group": "rr",
+   "def": "IMWG：曾達到至少 MR 後疾病惡化（PD）。生化復發：只有 M 蛋白或 FLC 上升；臨床復發：出現新的器官傷害（CRAB 等）。"
+  }
+ ],
+ "rr_types": [
+  {
+   "id": "clinical",
+   "label": "臨床復發",
+   "def": "符合疾病惡化指標 I ＋ 臨床症狀指標 II（新骨病灶、Ca > 11、Hb 下降 ≥ 2、eGFR 下降 ≥ 25% 等）。"
+  },
+  {
+   "id": "bio",
+   "label": "生化復發",
+   "def": "只符合疾病惡化指標 I（M 蛋白或 dFLC 上升），沒有新的器官傷害。需要指標 II 的條文（lenalidomide、daratumumab 復發線）不能申請；IMWG 建議依上升速度與高風險特徵決定是否立即換藥。"
+  },
+  {
+   "id": "none",
+   "label": "尚未符合惡化指標",
+   "def": "M 蛋白有上升但未達疾病惡化指標 I 的幅度，或只有單次檢驗。條文要求連續 2 次評估符合同一指標。"
   }
  ]
 }

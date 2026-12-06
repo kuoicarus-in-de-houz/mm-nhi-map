@@ -1,10 +1,11 @@
+[hidden]{display:none!important}
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1b2433;--mu:#5b6678;--line:#e4e2da;--acc:#2f5d9c;--accbg:#e8eff9;
 --g:#1e6b3a;--gbg:#e4f3e9;--y:#7a5300;--ybg:#fdf3d9;--b:#1f4f8f;--bbg:#e6eefa;--x:#5b6678;--xbg:#efeee9}
 @media (prefers-color-scheme:dark){:root{--bg:#141618;--card:#1d2023;--ink:#e9e7e1;--mu:#9aa3b0;--line:#30343a;--acc:#8fb4ea;--accbg:#22324a;
 --g:#8fd3a5;--gbg:#1f3328;--y:#f0c870;--ybg:#3a2f15;--b:#9fc0f0;--bbg:#1f2c40;--x:#9aa3b0;--xbg:#26292d}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.55;font-size:15px}
-main{max-width:760px;margin:auto;padding:16px 14px 48px}
+main{max-width:760px;margin:auto;padding:16px 14px 48px;overflow-wrap:anywhere}
 h1{font-size:22px;margin:4px 0 2px;font-weight:600}
 h2{font-size:16px;margin:0 0 10px;font-weight:600;display:flex;align-items:center;gap:8px}
 .sub{margin:0 0 10px;color:var(--mu);font-size:13px}
@@ -25,16 +26,16 @@ select,input[type=number]{font:inherit;color:inherit;background:var(--card);bord
 .defbox{margin-top:10px;font-size:13px;background:var(--xbg);border-radius:8px;padding:10px 12px}
 .defbox ul{margin:4px 0;padding-left:18px}
 .hint{font-size:12.5px;color:var(--mu);margin:-4px 0 8px}
-.medhead,.med{display:grid;grid-template-columns:minmax(0,1fr) 56px 64px 64px;align-items:center;column-gap:8px}
+.medhead,.med{display:grid;grid-template-columns:minmax(0,1fr) 68px 118px;align-items:center;column-gap:8px}
 .medhead{font-size:11.5px;color:var(--mu);padding-bottom:4px}
-.medhead span:nth-child(2),.medhead span:nth-child(3){text-align:center}.medhead span:nth-child(4){text-align:right}
+.medhead span:nth-child(2){text-align:center}.medhead span:nth-child(3){text-align:left;padding-left:2px}
 .med{padding:6px 0;border-top:1px solid var(--line);font-size:14px}
-.med .last{justify-self:center;width:18px;height:18px}
-.st{border:1px solid var(--line);background:transparent;border-radius:8px;padding:4px 0;font-size:13px;width:100%}
+.st{border:1px solid var(--line);background:transparent;border-radius:8px;padding:4px 0;font-size:13px;width:100%;text-align:center}
 .st.used{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
 .st.refr{background:#fbe6e3;border-color:#b83a2f;color:#9b2f25}
 @media (prefers-color-scheme:dark){.st.refr{background:#3d2220;color:#f0a59c;border-color:#b85a4f}}
-.med input[type=number]{width:100%;margin:0;text-align:right;padding:4px 6px}
+.used{display:flex;align-items:center;gap:3px;white-space:nowrap}.med input[type=number]{width:44px;margin:0;text-align:right;padding:4px 5px}.cap{font-size:11.5px;color:var(--mu)}
+.st.unk{border-style:dashed;color:var(--mu)}
 .ghost{margin-top:10px;border:1px solid var(--line);background:transparent;border-radius:8px;padding:5px 12px;font-size:13px;color:var(--mu)}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .lg{font-size:12px;border-radius:6px;padding:2px 8px}
@@ -55,3 +56,15 @@ select,input[type=number]{font:inherit;color:inherit;background:var(--card);bord
 .sup{font-size:13.5px;padding:6px 0;border-top:1px solid var(--line)}.sup:first-child{border-top:none}
 footer{font-size:12px;color:var(--mu);margin-top:16px}
 a{color:var(--acc)}
+h3{font-size:14px;margin:14px 0 4px;font-weight:600}h3:first-of-type{margin-top:0}
+.def{font-size:12.5px;color:var(--mu);margin:0 0 10px}
+.lbl{font-size:13px;color:var(--mu);margin-right:6px}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.seg.small{margin:0}.seg.small button{padding:4px 10px;font-size:13px}
+.checks small{display:block;font-size:12px;color:var(--mu);line-height:1.4}
+.link{border:none;background:none;padding:0;color:var(--acc);text-decoration:underline;font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 10px;font-size:13px}
+.chip.on{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
+.graygrp{margin-top:12px}.graygrp>summary{list-style:none;cursor:pointer;font-size:13px;color:var(--mu);padding:8px 10px;border:1px dashed var(--line);border-radius:10px;margin-bottom:6px;display:flex;justify-content:space-between}
+.graygrp>summary::-webkit-details-marker{display:none}.graygrp[open]>summary .chev{transform:rotate(180deg)}
