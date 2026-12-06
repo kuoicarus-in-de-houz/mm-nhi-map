@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MM 健保給付地圖</title>
-<link rel="stylesheet" href="style.css?v=v1.0">
+<link rel="stylesheet" href="style.css?v=v1.1">
 </head>
 <body>
 <main>
@@ -37,11 +37,11 @@
       <label>CrCl（mL/min） <input id="crcl" type="number" inputmode="numeric" min="0" max="200" placeholder="未填"></label>
     </div>
     <div class="checks">
-      <label><input type="checkbox" id="startCriteria" checked> <span>符合新診斷開始條件</span></label>
-      <label><input type="checkbox" id="frail"> <span>體弱或不適合三藥<small>由醫師判斷，可參考 IMWG frailty score 或 ECOG ≥ 2</small></span></label>
-      <label><input type="checkbox" id="highRisk"> <span>健保 9.77 高風險染色體<small>任一：del(17p)、t(4;14)、t(14;16)、1q21 擴增；以最近一次 FISH 為準（健保認定待核）。這不是 IMWG 2025 的高風險定義。</small></span></label>
-      <label><input type="checkbox" id="t1114"> <span>t(11;14)<small>只影響指引判斷（venetoclax），健保無相關條文</small></span></label>
-      <label><input type="checkbox" id="ixaCond"> <span>不適合化療或針劑，或 bortezomib 失敗且心血管共病不能用 carfilzomib<small>IRd（9.77）的條件</small></span></label>
+      <label><input type="checkbox" id="startCriteria" checked> <span>符合新診斷開始條件 <button type="button" class="ii" aria-label="說明" data-def="START">i</button></span></label>
+      <label><input type="checkbox" id="frail"> <span>體弱或不適合三藥 <button type="button" class="ii" aria-label="說明" data-tip="由醫師判斷，可參考 IMWG frailty score 或 ECOG ≥ 2。">i</button></span></label>
+      <label><input type="checkbox" id="highRisk"> <span>健保 9.77 高風險染色體 <button type="button" class="ii" aria-label="說明" data-tip="任一：del(17p)、t(4;14)、t(14;16)、1q21 擴增；以最近一次 FISH 為準（健保認定待核）。這不是 IMWG 2025 的高風險定義。">i</button></span></label>
+      <label><input type="checkbox" id="t1114"> <span>t(11;14) <button type="button" class="ii" aria-label="說明" data-tip="只影響指引判斷（venetoclax），健保無相關條文。">i</button></span></label>
+      <label><input type="checkbox" id="ixaCond"> <span>不適合化療或針劑，或 bortezomib 失敗且心血管共病不能用 carfilzomib <button type="button" class="ii" aria-label="說明" data-tip="IRd（9.77）的條件。">i</button></span></label>
     </div>
     <div id="defBox" class="defbox" hidden></div>
   </section>
@@ -70,8 +70,12 @@
   </section>
 
   <section class="card">
-    <h2>支持性用藥</h2>
-    <div id="supportive"></div>
+    <details id="supDetails">
+      <summary class="suphead"><h2>支持性用藥</h2><span class="k">點開勾選條件 ▾</span></summary>
+      <p class="hint">勾選與支持性用藥相關的條件，下方即時判斷是否符合給付條文。</p>
+      <div class="checks" id="supInputs"></div>
+      <div id="supportive"></div>
+    </details>
   </section>
 
   <footer>
@@ -81,7 +85,7 @@
   </footer>
 </main>
 <script>window.addEventListener("error",function(e){var b=document.getElementById("banner");if(b){b.className="banner warn";b.textContent="網頁載入發生錯誤，請強制重新整理（電腦 Ctrl＋Shift＋R、Mac Cmd＋Shift＋R；手機關掉分頁重開）";}});</script>
-<script src="engine.js?v=v1.0"></script>
-<script src="app.js?v=v1.0"></script>
+<script src="engine.js?v=v1.1"></script>
+<script src="app.js?v=v1.1"></script>
 </body>
 </html>

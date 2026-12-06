@@ -1,7 +1,24 @@
 {
   "last_check": null,
-  "pdf_url": "https://www.nhi.gov.tw/ch/dl-55685-99c675b771ab4b2789c891bc8db447ce-1.pdf",
-  "pdf_sha256": null,
+  "pdfs": {
+    "9": {
+      "url": "https://www.nhi.gov.tw/ch/dl-55685-99c675b771ab4b2789c891bc8db447ce-1.pdf",
+      "sha256": null
+    },
+    "4": {
+      "url": "https://www.nhi.gov.tw/ch/dl-50604-c079f56241d94d678a621c79571ddb7f-1.pdf",
+      "sha256": null
+    },
+    "5": {
+      "url": "https://www.nhi.gov.tw/ch/dl-42511-66ac909b574f4f5c9c1c96042873cab4-1.pdf",
+      "sha256": null
+    },
+    "8": {
+      "url": "https://www.nhi.gov.tw/ch/dl-55682-0edce502618d4d309195db2577c9319b-1.pdf",
+      "sha256": null
+    }
+  },
   "changed_since_review": false,
-  "changed_date": null
+  "changed_date": null,
+  "changed_chapters": []
 }

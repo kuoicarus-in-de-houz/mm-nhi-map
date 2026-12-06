@@ -8,7 +8,13 @@
    "IMWG": "Moreau P, et al. Lancet Oncol 2021 RRMM 建議（初稿對照，待核）",
    "NCCN": "NCCN Multiple Myeloma v2.2027（2026/9/24）；依廠商整理版面解析，部分分類待核"
   },
-  "schema": 2
+  "schema": 2,
+  "pdfs": {
+   "9": "https://www.nhi.gov.tw/ch/dl-55685-99c675b771ab4b2789c891bc8db447ce-1.pdf",
+   "4": "https://www.nhi.gov.tw/ch/dl-50604-c079f56241d94d678a621c79571ddb7f-1.pdf",
+   "5": "https://www.nhi.gov.tw/ch/dl-42511-66ac909b574f4f5c9c1c96042873cab4-1.pdf",
+   "8": "https://www.nhi.gov.tw/ch/dl-55682-0edce502618d4d309195db2577c9319b-1.pdf"
+  }
  },
  "definitions": {
   "PD_I": {
@@ -1196,24 +1202,58 @@
  ],
  "supportive": [
   {
-   "name": "G-CSF 動員",
+   "id": "gcsf",
+   "name": "幹細胞動員：G-CSF 短效型",
+   "full": "Filgrastim、lenograstim",
    "article": "4.1.2.1",
-   "rule": "周邊血幹細胞動員收集可給付"
+   "need": [
+    "mobilizing"
+   ],
+   "rule": "第 8 款：周邊血幹細胞動員（自體或異體收集），收集前 4–5 天開始皮下注射，10 µg/kg/day。",
+   "fail": "需正在做幹細胞動員收集"
   },
   {
+   "id": "peg",
+   "name": "Pegfilgrastim（長效型）",
+   "full": "Pegfilgrastim",
+   "article": "4.1.2.2",
+   "never": true,
+   "rule": "限非骨髓性癌症病人（MM 屬之）在骨髓抑制性化療後，曾發生 WBC < 1000/cumm 或 ANC < 500/cumm；同一化療療程限 1 支，不可併用短效型（114/9/1 版）。",
+   "fail": "不是幹細胞動員的給付適應症（只給化療後曾 WBC < 1000 或 ANC < 500 者）"
+  },
+  {
+   "id": "plx",
    "name": "Plerixafor",
+   "full": "Plerixafor（Mozobil）",
    "article": "8.2.11",
-   "rule": "至少一次 G-CSF＋化療動員後 CD34⁺ < 2×10⁶/kg；原則 2 天，第 2 天仍不足可再 1 天（最多 3 天）"
+   "need": [
+    "mobilizing",
+    "cd34Low"
+   ],
+   "rule": "須自體移植之 NHL 或 MM、動員不佳者；至少一次 G-CSF＋化療動員後 CD34⁺ < 2×10⁶/kg。原則 2 天，第 2 天仍不足可再 1 天（最多 3 天）。",
+   "fail": "需在動員中，且 G-CSF＋化療動員後 CD34⁺ < 2×10⁶/kg"
   },
   {
+   "id": "zol",
    "name": "Zoledronic acid 4 mg",
+   "full": "Zoledronic acid 4 mg/vial（如 Zometa）",
    "article": "5.5.3.2.1",
-   "rule": "惡性腫瘤高血鈣（Ca > 11.0 或游離鈣 > 5.6 mg/dL），或 MM 併蝕骨性骨轉移"
+   "need_any": [
+    "lytic",
+    "hcm"
+   ],
+   "rule": "符合其一：① 惡性腫瘤高血鈣（Ca > 11.0 mg/dL 或游離鈣 > 5.6 mg/dL）；② MM、乳癌、攝護腺癌併蝕骨性骨轉移。",
+   "fail": "需溶骨性骨病灶或高血鈣",
+   "crcl_warn": 30
   },
   {
+   "id": "dmab",
    "name": "Denosumab 120 mg",
+   "full": "Denosumab 120 mg（如 Xgeva）",
    "article": "5.5.4",
-   "rule": "MM 及乳癌、前列腺癌、肺癌併蝕骨性骨轉移"
+   "mm_any": true,
+   "rule": "限用於多發性骨髓瘤病人，與乳癌、前列腺癌、肺癌等癌症併有蝕骨性骨轉移之病人（113/10/1 修訂）。",
+   "ambig": "MM 是否也須有蝕骨性病灶，條文字面可兩讀（健保認定待核）"
   }
  ],
  "stages": [
@@ -1281,6 +1321,24 @@
    "id": "none",
    "label": "尚未符合惡化指標",
    "def": "M 蛋白有上升但未達疾病惡化指標 I 的幅度，或只有單次檢驗。條文要求連續 2 次評估符合同一指標。"
+  }
+ ],
+ "support_inputs": [
+  {
+   "id": "mobilizing",
+   "label": "正在做自體幹細胞動員收集"
+  },
+  {
+   "id": "cd34Low",
+   "label": "G-CSF＋化療動員後，收集的 CD34⁺ < 2×10⁶/kg"
+  },
+  {
+   "id": "lytic",
+   "label": "溶骨性骨病灶（影像證實）"
+  },
+  {
+   "id": "hcm",
+   "label": "高血鈣：血清鈣 > 11.0 mg/dL 或游離鈣 > 5.6 mg/dL"
   }
  ]
 }

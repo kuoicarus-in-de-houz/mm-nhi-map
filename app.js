@@ -1,6 +1,9 @@
 (async function () {
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const pdfOf = (a) => rules && rules.meta.pdfs ? rules.meta.pdfs[String(a).split(".")[0]] : null;
+  const artLink = (a) => { const u = pdfOf(a); return u ? `<a class="art" href="${esc(u)}" target="_blank" rel="noopener" title="開啟健保署官方條文 PDF（可用 Ctrl／Cmd＋F 搜尋 ${esc(a)}）">${esc(a)}↗</a>` : esc(a); };
+  const artLinks = (arr) => arr.map(artLink).join("、");
   let rules, watch = null;
   try { rules = await (await fetch("data/rules.json", { cache: "no-cache" })).json(); }
   catch (e) { $("banner").textContent = "無法讀取規則表"; return; }
@@ -13,7 +16,7 @@
   const auto = watch && watch.last_check ? `｜自動檢查：${esc(watch.last_check)}` : "";
   if (watch && watch.changed_since_review) {
     b.className = "banner warn";
-    b.innerHTML = `⚠ 健保第 9 節全文於 ${esc(watch.changed_date)} 偵測到更新，規則待核對｜上次人工核對：${esc(rules.meta.checked)}（台灣時間）`;
+    b.innerHTML = `⚠ 健保給付規定第 ${esc((watch.changed_chapters || ["9"]).join("、"))} 節於 ${esc(watch.changed_date)} 偵測到更新，規則待核對｜上次人工核對：${esc(rules.meta.checked)}（台灣時間）`;
   } else {
     b.className = "banner ok";
     b.innerHTML = `✓ 健保規則核對：${esc(rules.meta.checked)}（台灣時間）${auto}`;
@@ -39,13 +42,27 @@
   $("rrType").addEventListener("click", (e) => { const v = e.target.dataset.v; if (v) { s.rrType = v; sync(); } });
   ["relapse", "ecog", "crcl"].forEach((id) => $(id).addEventListener("input", () => { s[id] = $(id).value; render(); }));
   ["startCriteria", "frail", "highRisk", "t1114", "ixaCond"].forEach((id) => $(id).addEventListener("change", () => { s[id] = $(id).checked; render(); }));
-  document.querySelectorAll("[data-def]").forEach((btn) => btn.addEventListener("click", (e) => {
+  document.querySelectorAll("button.link[data-def]").forEach((btn) => btn.addEventListener("click", (e) => {
     e.preventDefault();
     const d = rules.definitions[btn.dataset.def], box = $("defBox");
     if (!box.hidden && box.dataset.k === btn.dataset.def) { box.hidden = true; return; }
     box.dataset.k = btn.dataset.def; box.hidden = false;
     box.innerHTML = `<b>${esc(d.name)}</b><ul>${d.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>${d.note ? `<div class="k">⚠ ${esc(d.note)}</div>` : ""}`;
   }));
+
+  // ⓘ 說明：滑鼠移上去或點一下顯示
+  function showTip(btn, on) {
+    const host = btn.closest("label") || btn.parentElement;
+    let box = host.querySelector(".tipbox");
+    if (!on) { if (box && !btn.classList.contains("open")) box.remove(); return; }
+    if (!box) { box = document.createElement("span"); box.className = "tipbox"; box.textContent = btn.dataset.tip || (rules.definitions[btn.dataset.def] || "") ; (btn.parentElement).appendChild(box); }
+  }
+  document.querySelectorAll(".ii").forEach((btn) => {
+    if (btn.dataset.def === "START") btn.dataset.tip = rules.definitions.START;
+    btn.addEventListener("mouseenter", () => showTip(btn, true));
+    btn.addEventListener("mouseleave", () => showTip(btn, false));
+    btn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); btn.classList.toggle("open"); if (btn.classList.contains("open")) showTip(btn, true); else { const bx = btn.parentElement.querySelector(".tipbox"); if (bx) bx.remove(); } });
+  });
 
   // 用藥紀錄：過去用過的藥
   const LABEL = { none: "沒用過", used: "用過", refr: "抗藥", unk: "不確定" };
@@ -56,7 +73,7 @@
       const d = rules.drugs[c], cap = capText(d);
       return `<div class="med" data-c="${c}"><span>${esc(d.name)}</span>
         <button class="st" type="button"></button>
-        <span class="used">${d.unit ? `<input type="number" inputmode="numeric" min="0" aria-label="${esc(d.name)} 已用"><span class="cap">${esc(cap)}</span>` : `<span class="cap">無上限</span>`}</span></div>`;
+        <span class="usedcell">${d.unit ? `<input type="number" inputmode="numeric" min="0" aria-label="${esc(d.name)} 已用"><span class="cap">${esc(cap)}</span>` : `<span class="cap">無上限</span>`}</span></div>`;
     }).join("");
     $("meds").querySelectorAll(".med").forEach((row) => {
       const c = row.dataset.c;
@@ -75,7 +92,23 @@
   $("reset").addEventListener("click", () => { s = blank(); ensureDrugs(); sync(); });
 
   // 支持性用藥
-  $("supportive").innerHTML = rules.supportive.map((x) => `<div class="sup"><b>${esc(x.name)}</b> <span class="k">${esc(x.article)}</span><br>${esc(x.rule)}</div>`).join("");
+  $("supInputs").innerHTML = rules.support_inputs.map((x) => `<label><input type="checkbox" data-sup="${x.id}"> <span>${esc(x.label)}</span></label>`).join("");
+  $("supInputs").addEventListener("change", (e) => { const k = e.target.dataset.sup; if (k) { s.sup = s.sup || {}; s.sup[k] = e.target.checked; render(); } });
+  function renderSupport() {
+    const sp = s.sup || {};
+    $("supInputs").querySelectorAll("input").forEach((i) => { i.checked = !!sp[i.dataset.sup]; });
+    $("supportive").innerHTML = rules.supportive.map((x) => {
+      let ok, why = "", extra = [];
+      if (x.never) { ok = false; why = x.fail; }
+      else if (x.need) { ok = x.need.every((k) => sp[k]); if (!ok) why = x.fail; }
+      else if (x.need_any) { ok = x.need_any.some((k) => sp[k]); if (!ok) why = x.fail; }
+      else if (x.mm_any) { ok = true; if (!sp.lytic) extra.push("需確認：" + x.ambig); }
+      if (ok && x.crcl_warn && s.crcl !== "" && Number(s.crcl) < x.crcl_warn) extra.push(`仿單：CrCl < ${x.crcl_warn} 不建議使用`);
+      const line = ok ? `符合 ${artLink(x.article)}` + (extra.length ? "｜需確認" : "") : `不符：${esc(why)}`;
+      return `<details class="res ${ok ? "green" : "gray"}"><summary><span class="nm">${esc(x.name)}</span><span class="ln">${line}</span><span class="chev">▾</span></summary>
+        <div class="body"><div class="full">${esc(x.full)}</div><p><span class="k">條文</span> ${artLink(x.article)}</p><p>${esc(x.rule)}</p>${extra.length ? `<ul>${extra.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}</div></details>`;
+    }).join("");
+  }
 
   function sync() {
     $("stage").querySelectorAll("button").forEach((bt) => bt.classList.toggle("on", bt.dataset.v === s.stage));
@@ -123,18 +156,19 @@
       tb.querySelectorAll("button").forEach((bt) => bt.classList.toggle("on", bt.dataset.t === k));
       tb.parentElement.querySelectorAll(".pane").forEach((p) => { p.hidden = p.dataset.p !== k; });
     }));
+    renderSupport();
     save();
   }
 
   function card(x) {
     const r = x.r, art = r.articles.length ? r.articles.join("、") : "";
     let line;
-    if (x.color === "green" || x.color === "yellow") line = `符合 ${art}` + (x.needConfirm ? "｜需確認" : "") + (x.rem.length ? `｜${x.rem.join("、")}` : "") + (x.color === "yellow" ? `｜${x.guideWhy[0]}` : "");
-    else if (x.color === "blue") line = `自費｜${r.why_not}` + (x.needConfirm ? "｜需確認" : "");
-    else line = `不符：${(x.fails[0] || x.guideWhy[0] || "")}` + (x.fails.length > 1 ? ` 等 ${x.fails.length} 項` : "");
+    if (x.color === "green" || x.color === "yellow") line = `符合 ${artLinks(r.articles)}` + esc((x.needConfirm ? "｜需確認" : "") + (x.rem.length ? `｜${x.rem.join("、")}` : "") + (x.color === "yellow" ? `｜${x.guideWhy[0]}` : ""));
+    else if (x.color === "blue") line = esc(`自費｜${r.why_not}` + (x.needConfirm ? "｜需確認" : ""));
+    else line = esc(`不符：${(x.fails[0] || x.guideWhy[0] || "")}` + (x.fails.length > 1 ? ` 等 ${x.fails.length} 項` : ""));
     const capList = r.drugs.filter((c) => rules.drugs[c] && (rules.drugs[c].lifetime || rules.drugs[c].cap_label)).map((c) => `${esc(rules.drugs[c].name)} ${esc(capText(rules.drugs[c]).slice(1))}`).join("、");
     const nhiPane = r.nhi
-      ? `<p><span class="k">條文</span> ${esc(art)}</p>
+      ? `<p><span class="k">條文</span> ${artLinks(r.articles)}</p>
          ${x.fails.length ? `<p><b>目前不符：</b></p><ul>${x.fails.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : `<p><b>符合目前輸入的給付條件</b>（仍須事前審查）</p>`}
          ${x.checks.length ? `<p><b>另需確認：</b></p><ul>${x.checks.map((f) => `<li>${esc(f.replace(/^需確認：/, ""))}</li>`).join("")}</ul>` : ""}
          ${x.notes.length ? `<p class="k">${esc(x.notes.join("；"))}</p>` : ""}
@@ -145,7 +179,7 @@
     const guidePane = `<p><span class="k">判斷</span> ${x.guide === "yes" ? "建議" : x.guide === "cond" ? "可考慮" : "不建議"}${x.guideWhy.length ? "：" + esc(x.guideWhy.join("；")) : ""}</p>
       ${r.imwg ? `<p><span class="k">IMWG</span> ${esc(r.imwg)}</p>` : ""}${r.nccn ? `<p><span class="k">NCCN</span> ${esc(r.nccn)}</p>` : ""}`;
     const tipPane = r.tips ? `<p>${esc(r.tips)}</p>` : `<p class="k">—</p>`;
-    return `<details class="res ${x.color}"><summary><span class="nm">${esc(r.name)}</span><span class="ln">${esc(line)}</span><span class="chev">▾</span></summary>
+    return `<details class="res ${x.color}"><summary><span class="nm">${esc(r.name)}</span><span class="ln">${line}</span><span class="chev">▾</span></summary>
       <div class="body"><div class="full">${esc(r.full)}</div>
       <div class="tabs"><button class="on" data-t="n" type="button">健保</button><button data-t="g" type="button">指引</button><button data-t="t" type="button">重點</button></div>
       <div class="pane" data-p="n">${nhiPane}</div><div class="pane" data-p="g" hidden>${guidePane}</div><div class="pane" data-p="t" hidden>${tipPane}</div></div></details>`;
