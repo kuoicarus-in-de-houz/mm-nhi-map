@@ -1461,7 +1461,8 @@
     "Benda",
     "CART"
    ],
-   "wide": true
+   "wide": true,
+   "note": "自費使用不計入健保額度"
   }
  ],
  "avail_labels": {

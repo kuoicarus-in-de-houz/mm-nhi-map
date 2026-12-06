@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MM 健保給付地圖</title>
-<link rel="stylesheet" href="style.css?v=v1.4">
+<link rel="stylesheet" href="style.css?v=v1.5">
 </head>
 <body>
 <main>
@@ -15,6 +15,8 @@
     <div id="banner" class="banner">讀取健保資料中…</div>
   </header>
 
+  <div class="layout">
+  <div class="left">
   <section class="card">
     <h2><span class="num">1</span>病人現況</h2>
     <div class="seg" id="stage"></div>
@@ -53,6 +55,8 @@
     <button id="reset" class="ghost" type="button">全部清除</button>
   </section>
 
+  </div>
+  <div class="right">
   <section class="card">
     <h2><span class="num">3</span>結果</h2>
     <div class="legend">
@@ -64,6 +68,8 @@
     <div id="results"></div>
   </section>
 
+  </div>
+  </div>
   <section class="card">
     <details id="supDetails">
       <summary class="suphead"><h2>支持性用藥</h2><span class="k">點開勾選條件 ▾</span></summary>
@@ -80,7 +86,7 @@
   </footer>
 </main>
 <script>window.addEventListener("error",function(e){var b=document.getElementById("banner");if(b){b.className="banner warn";b.textContent="網頁載入發生錯誤，請強制重新整理（電腦 Ctrl＋Shift＋R、Mac Cmd＋Shift＋R；手機關掉分頁重開）";}});</script>
-<script src="engine.js?v=v1.4"></script>
-<script src="app.js?v=v1.4"></script>
+<script src="engine.js?v=v1.5"></script>
+<script src="app.js?v=v1.5"></script>
 </body>
 </html>

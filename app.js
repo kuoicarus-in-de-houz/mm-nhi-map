@@ -69,13 +69,13 @@
   const NEXT = { none: "used", used: "refr", refr: "unk", unk: "none" };
   const capText = (d) => d.cap_label ? `／${d.cap_label} ${d.unit}` : d.lifetime ? `／${d.lifetime} ${d.unit}${d.cap_note ? "（" + d.cap_note + "）" : ""}` : "";
   function buildMeds() {
-    $("meds").innerHTML = rules.record_groups.map((g) => `<div class="mblk${g.wide ? " wide" : ""}"><h4>${esc(g.label)}</h4><div class="mrows">` +
+    $("meds").innerHTML = rules.record_groups.map((g) => `<div class="mblk${g.wide ? " wide" : ""}"><h4>${esc(g.label)}</h4>${g.note ? `<p class="gnote">${esc(g.note)}</p>` : ""}<div class="mrows">` +
       g.drugs.map((c) => {
         const d = rules.drugs[c], cap = capText(d);
         return `<div class="mrow" data-c="${c}">
           <label class="mname"><input type="checkbox" class="last" aria-label="${esc(d.name)} 最近一線">${esc(d.name)}</label>
           <div class="mline"><button class="st" type="button"></button>
-          <span class="usedcell">${d.unit ? `<input type="number" inputmode="numeric" min="0" aria-label="${esc(d.name)} 已用"><span class="cap">${esc(cap)}</span>` : `<span class="cap">${d.selfpay ? "自費（不計健保額度）" : "無上限"}</span>`}</span></div></div>`;
+          <span class="usedcell">${d.unit ? `<input type="number" inputmode="numeric" min="0" aria-label="${esc(d.name)} 已用"><span class="cap">${esc(cap)}</span>` : (d.selfpay ? "" : `<span class="cap">無上限</span>`)}</span></div></div>`;
       }).join("") + `</div></div>`).join("");
     $("meds").querySelectorAll(".mrow").forEach((row) => {
       const c = row.dataset.c;
