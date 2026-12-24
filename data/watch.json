@@ -1,9 +1,9 @@
 {
-  "last_check": "2026-12-23 11:27",
+  "last_check": "2026-12-24 11:31",
   "pdfs": {
     "9": {
       "url": "https://www.nhi.gov.tw/ch/dl-55685-99c675b771ab4b2789c891bc8db447ce-1.pdf",
-      "sha256": "acd90e8dbf1af62f5a9278bf492231381ac37255c2911a02347a348f1218d6d5"
+      "sha256": "87d5512519f063e025121dd8077ba5209eb3c4ca2cfa87314ee776702e8d1f44"
     },
     "4": {
       "url": "https://www.nhi.gov.tw/ch/dl-50604-c079f56241d94d678a621c79571ddb7f-1.pdf",
@@ -19,7 +19,7 @@
     }
   },
   "changed_since_review": true,
-  "changed_date": "2026-12-23 11:27",
+  "changed_date": "2026-12-24 11:31",
   "changed_chapters": [
     "9",
     "5"
