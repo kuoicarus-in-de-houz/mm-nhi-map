@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-12-24 11:31",
+  "last_check": "2026-12-25 11:15",
   "pdfs": {
     "9": {
       "url": "https://www.nhi.gov.tw/ch/dl-55685-99c675b771ab4b2789c891bc8db447ce-1.pdf",
@@ -23,5 +23,6 @@
   "changed_chapters": [
     "9",
     "5"
-  ]
+  ],
+  "last_error": "2026-12-25 11:15 第9節：HTTP Error 403: Forbidden；第4節：HTTP Error 403: Forbidden；第5節：HTTP Error 403: Forbidden；第8節：HTTP Error 403: Forbidden"
 }
