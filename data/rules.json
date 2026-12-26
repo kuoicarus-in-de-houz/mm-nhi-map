@@ -3,7 +3,7 @@
   "title": "MM 台灣健保給付規則表",
   "nhi_version": "健保署藥品給付規定第 9 節全文（含 115/12/1 修訂標記）",
   "nhi_source": "https://www.nhi.gov.tw/ch/dl-55685-99c675b771ab4b2789c891bc8db447ce-1.pdf",
-  "checked": "2026-12-06 23:55",
+  "checked": "2026-12-14 14:01",
   "guideline_sources": {
    "IMWG": "Moreau P, et al. Lancet Oncol 2021 RRMM 建議（初稿對照，待核）",
    "NCCN": "NCCN Multiple Myeloma v2.2027（2026/9/24）；依廠商整理版面解析，部分分類待核"
@@ -815,7 +815,7 @@
    "rec": "yes",
    "imwg": "三類暴露後",
    "nccn": "≥ 4 線：雙特異性抗體",
-   "tips": "CRS、感染與低 IgG；擇一後只有不耐受才能換。"
+   "tips": "CRS、感染與低 IgG；擇一後只有不耐受才能換。美國 FDA 2026/12/10 擴大核准 teclistamab 單藥用於較前線（MajesTEC-9：曾用 IMiD 與抗 CD38、1–3 線，對照 PVd／Kd）；台灣健保仍限 9.119 的 ≥ 4 線，較前線使用屬自費且為台灣仿單外（台灣仿單是否更新待核）。"
   },
   {
    "id": "Elra",
@@ -1224,6 +1224,34 @@
    "tips": "",
    "t1114": false,
    "avail": "tfda"
+  },
+  {
+   "id": "TalD",
+   "name": "Tal-D（±P）",
+   "full": "Talquetamab＋Daratumumab（± Pomalidomide）",
+   "stage": [
+    "RR"
+   ],
+   "drugs": [
+    "Tal",
+    "D"
+   ],
+   "nhi": false,
+   "articles": [],
+   "req": {
+    "min_prior": 1,
+    "prior_classes": [
+     "PI",
+     "IMiD"
+    ]
+   },
+   "why_not": "無給付條文；talquetamab 台灣仿單與健保均未含此組合",
+   "rec": "yes",
+   "imwg": "",
+   "nccn": "待核（美國 FDA 2026/12/10 新核准，NCCN 分類待核）",
+   "tips": "美國 FDA 2026/12/10 核准 talquetamab 併 daratumumab（皮下）± pomalidomide，用於曾用 PI 與 IMiD 的復發／難治 MM（MonumenTAL-3：Tal-DP 對 DPd PFS HR 0.28、Tal-D 對 DPd HR 0.33）。台灣 talquetamab 已上市但此組合為仿單外；確切前線數與抗 CD38 暴露限制以 FDA 仿單原文為準（待核）。",
+   "t1114": false,
+   "avail": "offlabel"
   },
   {
    "id": "Ven",
