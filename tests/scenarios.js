@@ -1,4 +1,4 @@
-// 20 個臨床情境：先依健保條文與指引寫下「預期顏色」，再跑引擎比對。
+// 32 個臨床情境：先依健保條文與指引寫下「預期顏色」，再跑引擎比對。
 // 執行：node tests/scenarios.js
 const { evaluate } = require("../engine.js");
 const rules = require("../data/rules.json");
@@ -68,6 +68,10 @@ const scenarios = [
     { Ven: "gray" }],
   ["30 第 5 線：bendamustine 自費（仿單外）", S({ stage: "RR", relapse: 5 }, { V: RF(16), R: RF(36), D: RF(), K: RF(10), P: RF(10, true) }),
     { Benda: "blue" }],
+  ["31 VTd 後 len 維持停藥、首次臨床復發（len 未抗藥）", S({ stage: "RR", relapse: 1 }, { V: U(8), T: U(), R: U(24, true) }),
+    { DVd: "green", DRd: "green" }],
+  ["32 同 31，但只有 dFLC／M 蛋白上升（生化復發）", S({ stage: "RR", relapse: 1, rrType: "bio" }, { V: U(8), T: U(), R: U(24, true) }),
+    { DVd: "gray", DRd: "gray" }],
 ];
 
 let pass = 0, fail = 0;

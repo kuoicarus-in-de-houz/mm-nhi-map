@@ -3,7 +3,7 @@
   "title": "MM 台灣健保給付規則表",
   "nhi_version": "健保署藥品給付規定第 9 節全文（含 115/12/1 修訂標記）",
   "nhi_source": "https://www.nhi.gov.tw/ch/dl-55685-99c675b771ab4b2789c891bc8db447ce-1.pdf",
-  "checked": "2026-12-06 23:55",
+  "checked": "2026-12-07 14:01",
   "guideline_sources": {
    "IMWG": "Moreau P, et al. Lancet Oncol 2021 RRMM 建議（初稿對照，待核）",
    "NCCN": "NCCN Multiple Myeloma v2.2027（2026/9/24）；依廠商整理版面解析，部分分類待核"
@@ -14,6 +14,13 @@
    "4": "https://www.nhi.gov.tw/ch/dl-50604-c079f56241d94d678a621c79571ddb7f-1.pdf",
    "5": "https://www.nhi.gov.tw/ch/dl-42511-66ac909b574f4f5c9c1c96042873cab4-1.pdf",
    "8": "https://www.nhi.gov.tw/ch/dl-55682-0edce502618d4d309195db2577c9319b-1.pdf"
+  },
+  "spot_checks": {
+   "2026-12-07": [
+    "DVTd",
+    "VTd",
+    "VCd"
+   ]
   }
  },
  "definitions": {
@@ -28,7 +35,7 @@
     "漿細胞瘤體積增加 ≥ 50%",
     "周邊血漿細胞 ≥ 20% 或 ≥ 2000/µL"
    ],
-   "note": "9.78 daratumumab 條文未見 dFLC 項目，與其他條文不同 → 待核"
+   "note": "已核（115/12/1 版全文）：dFLC 項目於 115/12/1 加入 9.43 lenalidomide、9.62 pomalidomide、9.75 carfilzomib、9.77 ixazomib、9.108 isatuximab、9.111 elotuzumab、9.117 selinexor、9.118 elranatamab；9.78 daratumumab 復發線惡化指標（112/4/1 版）未列 dFLC，9.119 teclistamab 依全文擷取亦未列（待人工再核）。只靠 dFLC 判定惡化者申請含 dara 方案，健保認定待核。"
   },
   "PD_II": {
    "name": "臨床症狀指標 II（至少一項）",
@@ -558,7 +565,7 @@
    "rec": "yes",
    "imwg": "首次復發，len 抗藥也可用（CASTOR）",
    "nccn": "len-refractory 欄（cat 1）",
-   "tips": "第一線沒用 dara 的人才能申請。"
+   "tips": "第一線沒用 dara 的人才能申請。9.78 復發線惡化指標未列 dFLC（依 115/12/1 生效全文；112/4/1 條文），只有 dFLC 上升、無可測 M 蛋白者申請，健保認定待核。"
   },
   {
    "id": "DRd",
@@ -599,7 +606,7 @@
    "rec": "yes",
    "imwg": "首次復發、len 未抗藥時首選之一（POLLUX）",
    "nccn": "V-refractory 欄（cat 1）",
-   "tips": "len 抗藥（例如維持中復發）時不適合。"
+   "tips": "len 抗藥（例如維持中復發）時不適合。9.78 復發線惡化指標未列 dFLC（依 115/12/1 生效全文；112/4/1 條文），只有 dFLC 上升、無可測 M 蛋白者申請，健保認定待核。"
   },
   {
    "id": "IsaKd",
