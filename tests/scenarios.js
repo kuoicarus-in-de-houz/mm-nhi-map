@@ -68,6 +68,12 @@ const scenarios = [
     { Ven: "gray" }],
   ["30 第 5 線：bendamustine 自費（仿單外）", S({ stage: "RR", relapse: 5 }, { V: RF(16), R: RF(36), D: RF(), K: RF(10), P: RF(10, true) }),
     { Benda: "blue" }],
+  ["31 len 抗藥首次復發：Tal-D(±P) 列自費仿單外（FDA 2026/12/10）", S({ stage: "RR", relapse: 1 }, { V: U(6), T: U(), R: RF(20, true) }),
+    { TalD: "blue", Tec: "gray" }],
+  ["32 DRd 中惡化（dara 抗藥）：Tal-D 不適合", S({ stage: "RR", relapse: 2 }, { V: U(8), T: U(), D: RF("", true), R: RF(14, true) }),
+    { TalD: "gray" }],
+  ["33 新診斷：Tal-D 不顯示", S({ stage: "ND_TE" }),
+    { TalD: "hide" }],
 ];
 
 let pass = 0, fail = 0;
